@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chep file nay thanh ConnectionStrings.config (cung thu muc voi Web.config), sua "Data Source" theo may ban -->
+<connectionStrings>
+  <add name="ClinicDB"
+       connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=ClinicDB;Integrated Security=True;MultipleActiveResultSets=True"
+       providerName="System.Data.SqlClient" />
+</connectionStrings>
