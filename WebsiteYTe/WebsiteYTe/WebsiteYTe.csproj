@@ -76,6 +76,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Default.aspx" />
+    <Content Include="Error.aspx" />
+    <Content Include="FrmAccessDenied.aspx" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
@@ -87,6 +90,27 @@
     <Compile Include="Code\Helper.cs" />
     <Compile Include="Code\IDiagnosisService.cs" />
     <Compile Include="Code\MockDiagnosisService.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAccessDenied.aspx.cs">
+      <DependentUpon>FrmAccessDenied.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmAccessDenied.aspx.designer.cs">
+      <DependentUpon>FrmAccessDenied.aspx</DependentUpon>
+    </Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
