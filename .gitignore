@@ -432,3 +432,5 @@ ConnectionStrings.config
 **/Uploads/*
 !**/Uploads/mau_*
 !**/Uploads/.gitkeep
+
+ConnectionStrings.config

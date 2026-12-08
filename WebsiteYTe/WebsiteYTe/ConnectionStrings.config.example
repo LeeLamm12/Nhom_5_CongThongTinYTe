@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<connectionStrings>
+	<add name="ClinicDB" connectionString="data source=TEN_MAY_CUA_BAN\SQLEXPRESS;initial catalog=ClinicDB;integrated security=True;trustservercertificate=True;MultipleActiveResultSets=True;App=EntityFramework" providerName="System.Data.SqlClient" />
+</connectionStrings>
