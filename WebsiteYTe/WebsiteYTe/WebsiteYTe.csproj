@@ -82,6 +82,7 @@
     <Content Include="UserControls\UCStatusBadge.ascx" />
     <Content Include="FrmBookAppointment.aspx" />
     <Content Include="FrmDoctorAppointments.aspx" />
+    <Content Include="FrmRecord.aspx" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
@@ -134,6 +135,13 @@
     </Compile>
     <Compile Include="FrmDoctorAppointments.aspx.designer.cs">
       <DependentUpon>FrmDoctorAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRecord.aspx.cs">
+      <DependentUpon>FrmRecord.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmRecord.aspx.designer.cs">
+      <DependentUpon>FrmRecord.aspx</DependentUpon>
     </Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
