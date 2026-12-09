@@ -80,6 +80,21 @@
     <Content Include="Error.aspx" />
     <Content Include="FrmAccessDenied.aspx" />
     <Content Include="UserControls\UCStatusBadge.ascx" />
+    <Content Include="FrmBookAppointment.aspx" />
+    <Content Include="FrmDoctorAppointments.aspx" />
+    <Content Include="FrmRecord.aspx" />
+    <Content Include="FrmDoctorList.aspx" />
+    <Content Include="FrmMyAppointments.aspx" />
+    <Content Include="FrmMyRecords.aspx" />
+    <Content Include="FrmServices.aspx" />
+    <Content Include="FrmNews.aspx" />
+    <Content Include="FrmNewsDetail.aspx" />
+    <Content Include="FrmGioiThieu.aspx" />
+    <Content Include="FrmLienHe.aspx" />
+    <Content Include="FrmAdminUsers.aspx" />
+    <Content Include="FrmAdminDepartments.aspx" />
+    <Content Include="Content\doctor-placeholder.svg" />
+    <Content Include="Content\image-placeholder.svg" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
@@ -119,6 +134,62 @@
     <Compile Include="UserControls\UCStatusBadge.ascx.designer.cs">
       <DependentUpon>UCStatusBadge.ascx</DependentUpon>
     </Compile>
+    <Compile Include="FrmBookAppointment.aspx.cs">
+      <DependentUpon>FrmBookAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmBookAppointment.aspx.designer.cs">
+      <DependentUpon>FrmBookAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDoctorAppointments.aspx.cs">
+      <DependentUpon>FrmDoctorAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmDoctorAppointments.aspx.designer.cs">
+      <DependentUpon>FrmDoctorAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRecord.aspx.cs">
+      <DependentUpon>FrmRecord.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmRecord.aspx.designer.cs">
+      <DependentUpon>FrmRecord.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDoctorList.aspx.cs">
+      <DependentUpon>FrmDoctorList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmDoctorList.aspx.designer.cs">
+      <DependentUpon>FrmDoctorList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMyAppointments.aspx.cs">
+      <DependentUpon>FrmMyAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmMyAppointments.aspx.designer.cs">
+      <DependentUpon>FrmMyAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMyRecords.aspx.cs">
+      <DependentUpon>FrmMyRecords.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmMyRecords.aspx.designer.cs">
+      <DependentUpon>FrmMyRecords.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmServices.aspx.cs"><DependentUpon>FrmServices.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmServices.aspx.designer.cs"><DependentUpon>FrmServices.aspx</DependentUpon></Compile>
+    <Compile Include="FrmNews.aspx.cs"><DependentUpon>FrmNews.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmNews.aspx.designer.cs"><DependentUpon>FrmNews.aspx</DependentUpon></Compile>
+    <Compile Include="FrmNewsDetail.aspx.cs"><DependentUpon>FrmNewsDetail.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmNewsDetail.aspx.designer.cs"><DependentUpon>FrmNewsDetail.aspx</DependentUpon></Compile>
+    <Compile Include="FrmGioiThieu.aspx.cs"><DependentUpon>FrmGioiThieu.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmGioiThieu.aspx.designer.cs"><DependentUpon>FrmGioiThieu.aspx</DependentUpon></Compile>
+    <Compile Include="FrmLienHe.aspx.cs"><DependentUpon>FrmLienHe.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmLienHe.aspx.designer.cs"><DependentUpon>FrmLienHe.aspx</DependentUpon></Compile>
+    <Compile Include="FrmAdminUsers.aspx.cs"><DependentUpon>FrmAdminUsers.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmAdminUsers.aspx.designer.cs"><DependentUpon>FrmAdminUsers.aspx</DependentUpon></Compile>
+    <Compile Include="FrmAdminDepartments.aspx.cs"><DependentUpon>FrmAdminDepartments.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmAdminDepartments.aspx.designer.cs"><DependentUpon>FrmAdminDepartments.aspx</DependentUpon></Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

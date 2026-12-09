@@ -4,7 +4,5 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <h3>Đã xảy ra lỗi</h3>
-    <p>Hệ thống gặp sự cố, vui lòng thử lại sau.</p>
-    <a href="Default.aspx">Về trang chủ</a>
+    <div class="alert alert-danger"><h1 class="h4">Đã xảy ra lỗi</h1><p>Hệ thống gặp sự cố, vui lòng thử lại sau.</p><a class="alert-link" href="Default.aspx">Về trang chủ</a></div>
 </asp:Content>
