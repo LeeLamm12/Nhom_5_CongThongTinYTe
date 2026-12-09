@@ -1,4 +1,5 @@
 <%@ Page Title="Bệnh án" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmRecord.aspx.cs" Inherits="WebsiteYTe.FrmRecord" %>
+<%@ Register Src="~/UserControls/UCStatusBadge.ascx" TagPrefix="uc" TagName="StatusBadge" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -45,6 +46,49 @@
             </div>
         </asp:Panel>
 
+        <asp:Panel ID="pnlUpload" runat="server" Visible="false" CssClass="card mb-4">
+            <div class="card-header">Ảnh X-quang</div>
+            <div class="card-body">
+                <div class="input-group mb-3">
+                    <asp:FileUpload ID="fuImage" runat="server" CssClass="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+                    <asp:Button ID="btnUploadImage" runat="server" Text="Tải ảnh lên" CssClass="btn btn-outline-primary" OnClick="btnUploadImage_Click" CausesValidation="false" />
+                </div>
+                <asp:Panel ID="pnlPreview" runat="server" Visible="false" CssClass="mb-3">
+                    <p class="mb-2">Ảnh xem trước (chưa tạo lượt chẩn đoán):</p>
+                    <asp:Image ID="imgPreview" runat="server" CssClass="img-fluid border rounded" Style="max-height:320px" AlternateText="Ảnh X-quang xem trước" />
+                    <div class="mt-2"><asp:Button ID="btnAnalyze" runat="server" Text="Phân tích AI" CssClass="btn btn-primary" OnClick="btnAnalyze_Click" CausesValidation="false" /></div>
+                </asp:Panel>
+            </div>
+        </asp:Panel>
+
+        <asp:Panel ID="pnlScans" runat="server" Visible="false" CssClass="card mb-4">
+            <div class="card-header">Các lượt chẩn đoán hình ảnh</div>
+            <div class="card-body">
+                <asp:GridView ID="gvScans" runat="server" AutoGenerateColumns="false" DataKeyNames="ScanId" CssClass="table table-striped align-middle" GridLines="None" OnRowCommand="gvScans_RowCommand" OnRowDataBound="gvScans_RowDataBound" EmptyDataText="Chưa có lượt chẩn đoán.">
+                    <Columns>
+                        <asp:ImageField DataImageUrlField="ImagePath" HeaderText="Ảnh" ControlStyle-Width="100" ControlStyle-CssClass="img-thumbnail" AlternateText="Ảnh X-quang" />
+                        <asp:BoundField DataField="AiLabel" HeaderText="Kết quả AI" HtmlEncode="true" />
+                        <asp:TemplateField HeaderText="Độ tin cậy"><ItemTemplate><%: (Convert.ToDouble(Eval("Confidence")) * 100).ToString("0.##") %>%</ItemTemplate></asp:TemplateField>
+                        <asp:TemplateField HeaderText="Trạng thái"><ItemTemplate><uc:StatusBadge ID="badgeScan" runat="server" Status='<%# Eval("Status") %>' /></ItemTemplate></asp:TemplateField>
+                        <asp:BoundField DataField="DoctorConclusion" HeaderText="Kết luận" HtmlEncode="true" />
+                        <asp:BoundField DataField="RejectReason" HeaderText="Lý do bác bỏ" HtmlEncode="true" />
+                        <asp:BoundField DataField="ScannedAt" HeaderText="Ngày phân tích" DataFormatString="{0:dd/MM/yyyy HH:mm}" HtmlEncode="true" />
+                        <asp:TemplateField HeaderText="Thao tác"><ItemTemplate>
+                            <asp:LinkButton ID="btnSelectScan" runat="server" Text="Chọn để duyệt" CommandName="SelectScan" CommandArgument='<%# Eval("ScanId") %>' CssClass="btn btn-sm btn-outline-primary me-1" CausesValidation="false" />
+                            <asp:LinkButton ID="btnDeleteScan" runat="server" Text="Xóa" CommandName="DeleteScan" CommandArgument='<%# Eval("ScanId") %>' CssClass="btn btn-sm btn-outline-danger" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa lượt chẩn đoán này?');" />
+                        </ItemTemplate></asp:TemplateField>
+                    </Columns>
+                </asp:GridView>
+                <asp:Panel ID="pnlReview" runat="server" Visible="false" CssClass="border rounded p-3 mt-3">
+                    <p class="mb-2">Đang chọn lượt #<asp:Label ID="lblSelectedScan" runat="server" /></p>
+                    <div class="mb-3"><asp:Label ID="lblConclusionCaption" runat="server" AssociatedControlID="txtConclusion" CssClass="form-label" Text="Kết luận bác sĩ (khi duyệt)" /><asp:TextBox ID="txtConclusion" runat="server" MaxLength="1000" CssClass="form-control" /><asp:RequiredFieldValidator ID="rfvConclusion" runat="server" ControlToValidate="txtConclusion" ErrorMessage="Hãy nhập kết luận." Text="Hãy nhập kết luận." CssClass="text-danger" Display="Dynamic" ValidationGroup="approve" /></div>
+                    <div class="mb-3"><asp:Label ID="lblRejectReasonCaption" runat="server" AssociatedControlID="txtRejectReason" CssClass="form-label" Text="Lý do bác bỏ" /><asp:TextBox ID="txtRejectReason" runat="server" MaxLength="500" CssClass="form-control" /><asp:RequiredFieldValidator ID="rfvRejectReason" runat="server" ControlToValidate="txtRejectReason" ErrorMessage="Hãy nhập lý do bác bỏ." Text="Hãy nhập lý do bác bỏ." CssClass="text-danger" Display="Dynamic" ValidationGroup="reject" /></div>
+                    <asp:Button ID="btnApprove" runat="server" Text="Duyệt" CssClass="btn btn-success me-2" ValidationGroup="approve" OnClick="btnApprove_Click" />
+                    <asp:Button ID="btnReject" runat="server" Text="Bác bỏ" CssClass="btn btn-warning" ValidationGroup="reject" OnClick="btnReject_Click" />
+                </asp:Panel>
+            </div>
+        </asp:Panel>
+
         <asp:Panel ID="pnlReadOnly" runat="server" Visible="false" CssClass="card mb-4">
             <div class="card-header">Bệnh án (chỉ đọc)</div>
             <div class="card-body">
@@ -66,7 +110,7 @@
                 </ItemTemplate>
                 <FooterTemplate></div></FooterTemplate>
             </asp:Repeater>
-            <asp:Label ID="lblNoHistory" runat="server" Visible="false" CssClass="text-muted" Text="Chưa có bệnh án trước đây." />
+                <asp:Label ID="lblNoHistory" runat="server" Visible="false" CssClass="text-muted" Text="Chưa có bệnh án trước đây." />
         </section>
     </asp:Panel>
 </asp:Content>
