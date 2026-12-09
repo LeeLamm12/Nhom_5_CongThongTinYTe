@@ -86,6 +86,11 @@
     <Content Include="FrmDoctorList.aspx" />
     <Content Include="FrmMyAppointments.aspx" />
     <Content Include="FrmMyRecords.aspx" />
+    <Content Include="FrmServices.aspx" />
+    <Content Include="FrmNews.aspx" />
+    <Content Include="FrmNewsDetail.aspx" />
+    <Content Include="FrmGioiThieu.aspx" />
+    <Content Include="FrmLienHe.aspx" />
     <Content Include="Content\doctor-placeholder.svg" />
     <Content Include="Content\image-placeholder.svg" />
     <Content Include="FrmTemplate.aspx" />
@@ -169,6 +174,16 @@
     <Compile Include="FrmMyRecords.aspx.designer.cs">
       <DependentUpon>FrmMyRecords.aspx</DependentUpon>
     </Compile>
+    <Compile Include="FrmServices.aspx.cs"><DependentUpon>FrmServices.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmServices.aspx.designer.cs"><DependentUpon>FrmServices.aspx</DependentUpon></Compile>
+    <Compile Include="FrmNews.aspx.cs"><DependentUpon>FrmNews.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmNews.aspx.designer.cs"><DependentUpon>FrmNews.aspx</DependentUpon></Compile>
+    <Compile Include="FrmNewsDetail.aspx.cs"><DependentUpon>FrmNewsDetail.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmNewsDetail.aspx.designer.cs"><DependentUpon>FrmNewsDetail.aspx</DependentUpon></Compile>
+    <Compile Include="FrmGioiThieu.aspx.cs"><DependentUpon>FrmGioiThieu.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmGioiThieu.aspx.designer.cs"><DependentUpon>FrmGioiThieu.aspx</DependentUpon></Compile>
+    <Compile Include="FrmLienHe.aspx.cs"><DependentUpon>FrmLienHe.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmLienHe.aspx.designer.cs"><DependentUpon>FrmLienHe.aspx</DependentUpon></Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

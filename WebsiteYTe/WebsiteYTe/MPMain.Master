@@ -14,6 +14,8 @@
         <a class="link-light" href="FrmDoctorList.aspx">Bác sĩ</a>
         <a class="link-light" href="FrmServices.aspx">Dịch vụ</a>
         <a class="link-light" href="FrmNews.aspx">Tin tức</a>
+        <a class="link-light" href="FrmGioiThieu.aspx">Giới thiệu</a>
+        <a class="link-light" href="FrmLienHe.aspx">Liên hệ</a>
         <asp:Panel ID="pnlPatient" runat="server" Visible="false" CssClass="d-flex gap-3">
             <a class="link-light" href="FrmMyAppointments.aspx">Lịch của tôi</a><a class="link-light" href="FrmMyRecords.aspx">Bệnh án</a>
         </asp:Panel>
@@ -30,6 +32,7 @@
         <asp:LinkButton ID="btnLogout" runat="server" CssClass="link-light" Text="Đăng xuất" Visible="false" CausesValidation="false" OnClick="btnLogout_Click" />
     </div></nav>
     <main class="container my-4"><asp:ContentPlaceHolder ID="MainContent" runat="server" /></main>
+    <footer class="border-top mt-5 py-4 bg-light"><div class="container d-flex flex-wrap justify-content-between gap-3"><div><strong>Phòng khám Y tế</strong><div class="text-muted">Cổng thông tin và đặt lịch khám trực tuyến</div></div><div><a class="me-3" href="FrmGioiThieu.aspx">Giới thiệu</a><a class="me-3" href="FrmServices.aspx">Dịch vụ</a><a class="me-3" href="FrmNews.aspx">Tin tức</a><a href="FrmLienHe.aspx">Liên hệ</a></div></div></footer>
 </form>
 </body>
 </html>
