@@ -96,6 +96,7 @@
     <Content Include="FrmAdminServices.aspx" />
     <Content Include="FrmAdminNews.aspx" />
     <Content Include="FrmAdminStats.aspx" />
+    <Content Include="FrmProfile.aspx" />
     <Content Include="Content\doctor-placeholder.svg" />
     <Content Include="Content\image-placeholder.svg" />
     <Content Include="FrmTemplate.aspx" />
@@ -199,6 +200,8 @@
     <Compile Include="FrmAdminNews.aspx.designer.cs"><DependentUpon>FrmAdminNews.aspx</DependentUpon></Compile>
     <Compile Include="FrmAdminStats.aspx.cs"><DependentUpon>FrmAdminStats.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
     <Compile Include="FrmAdminStats.aspx.designer.cs"><DependentUpon>FrmAdminStats.aspx</DependentUpon></Compile>
+    <Compile Include="FrmProfile.aspx.cs"><DependentUpon>FrmProfile.aspx</DependentUpon><SubType>ASPXCodeBehind</SubType></Compile>
+    <Compile Include="FrmProfile.aspx.designer.cs"><DependentUpon>FrmProfile.aspx</DependentUpon></Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
