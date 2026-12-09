@@ -1,0 +1,1 @@
+namespace WebsiteYTe { public partial class FrmAdminStats { protected global::System.Web.UI.WebControls.GridView gvByStatus; protected global::System.Web.UI.WebControls.GridView gvByDate; protected global::System.Web.UI.WebControls.GridView gvDoctorsByDepartment; protected global::System.Web.UI.WebControls.GridView gvScansByStatus; } }
