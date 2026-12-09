@@ -79,6 +79,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="FrmAccessDenied.aspx" />
+    <Content Include="UserControls\UCStatusBadge.ascx" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
@@ -110,6 +111,13 @@
     </Compile>
     <Compile Include="FrmAccessDenied.aspx.designer.cs">
       <DependentUpon>FrmAccessDenied.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UCStatusBadge.ascx.cs">
+      <DependentUpon>UCStatusBadge.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\UCStatusBadge.ascx.designer.cs">
+      <DependentUpon>UCStatusBadge.ascx</DependentUpon>
     </Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
