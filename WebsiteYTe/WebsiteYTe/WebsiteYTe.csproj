@@ -83,6 +83,11 @@
     <Content Include="FrmBookAppointment.aspx" />
     <Content Include="FrmDoctorAppointments.aspx" />
     <Content Include="FrmRecord.aspx" />
+    <Content Include="FrmDoctorList.aspx" />
+    <Content Include="FrmMyAppointments.aspx" />
+    <Content Include="FrmMyRecords.aspx" />
+    <Content Include="Content\doctor-placeholder.svg" />
+    <Content Include="Content\image-placeholder.svg" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
@@ -142,6 +147,27 @@
     </Compile>
     <Compile Include="FrmRecord.aspx.designer.cs">
       <DependentUpon>FrmRecord.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDoctorList.aspx.cs">
+      <DependentUpon>FrmDoctorList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmDoctorList.aspx.designer.cs">
+      <DependentUpon>FrmDoctorList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMyAppointments.aspx.cs">
+      <DependentUpon>FrmMyAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmMyAppointments.aspx.designer.cs">
+      <DependentUpon>FrmMyAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMyRecords.aspx.cs">
+      <DependentUpon>FrmMyRecords.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmMyRecords.aspx.designer.cs">
+      <DependentUpon>FrmMyRecords.aspx</DependentUpon>
     </Compile>
     <Compile Include="FrmTemplate.aspx.cs">
       <DependentUpon>FrmTemplate.aspx</DependentUpon>
