@@ -1,3 +1,25 @@
 <%@ Page Title="Tin tức" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmNews.aspx.cs" Inherits="WebsiteYTe.FrmNews" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server"><h1>Tin tức</h1><div class="input-group mb-3"><asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" MaxLength="150" placeholder="Tìm tiêu đề" /><asp:Button ID="btnSearch" runat="server" Text="Tìm" CssClass="btn btn-primary" OnClick="btnSearch_Click" /></div><asp:ListView ID="lsvNews" runat="server"><LayoutTemplate><div class="list-group"><asp:PlaceHolder ID="itemPlaceholder" runat="server" /></div></LayoutTemplate><ItemTemplate><article class="list-group-item"><small class="text-muted"><%#: Eval("PostedAt", "{0:dd/MM/yyyy HH:mm}") %></small><h2 class="h5 mt-1"><a href='<%# "FrmNewsDetail.aspx?id=" + Eval("NewsId") %>'><%#: Eval("Title") %></a></h2><p class="mb-0"><%#: Eval("Summary") %></p></article></ItemTemplate><EmptyDataTemplate><p>Chưa có tin phù hợp.</p></EmptyDataTemplate></asp:ListView><asp:DataPager ID="dpNews" runat="server" PagedControlID="lsvNews" PageSize="5" OnPagePropertiesChanging="dpNews_PagePropertiesChanging"><Fields><asp:NumericPagerField ButtonCount="7" /></Fields></asp:DataPager></asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+<h1>Tin tức</h1>
+<div class="input-group clinic-search">
+    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" MaxLength="150" placeholder="Tìm tiêu đề" />
+    <asp:Button ID="btnSearch" runat="server" Text="Tìm" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+</div>
+<asp:ListView ID="lsvNews" runat="server">
+    <LayoutTemplate><div class="clinic-news-list"><asp:PlaceHolder ID="itemPlaceholder" runat="server" /></div></LayoutTemplate>
+    <ItemTemplate>
+        <article class="card clinic-news-item">
+            <small class="clinic-news-date"><%#: Eval("PostedAt", "{0:dd/MM/yyyy HH:mm}") %></small>
+            <h2><a href='<%# "FrmNewsDetail.aspx?id=" + Eval("NewsId") %>'><%#: Eval("Title") %></a></h2>
+            <p><%#: Eval("Summary") %></p>
+        </article>
+    </ItemTemplate>
+    <EmptyDataTemplate><p class="clinic-empty">Chưa có tin phù hợp.</p></EmptyDataTemplate>
+</asp:ListView>
+<div class="clinic-pager">
+    <asp:DataPager ID="dpNews" runat="server" PagedControlID="lsvNews" PageSize="5" OnPagePropertiesChanging="dpNews_PagePropertiesChanging">
+        <Fields><asp:NumericPagerField ButtonCount="7" /></Fields>
+    </asp:DataPager>
+</div>
+</asp:Content>

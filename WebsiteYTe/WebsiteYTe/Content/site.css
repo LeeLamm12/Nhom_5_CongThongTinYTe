@@ -1016,3 +1016,262 @@ textarea.form-control {
         padding: 28px 20px;
     }
 }
+/* ===== Dot 2b: Dich vu / Tin tuc ===== */
+.clinic-empty {
+    display: block;
+    padding: 28px 24px;
+    background-color: var(--clinic-surface);
+    border: 1px dashed #CBD5E1;
+    border-radius: var(--clinic-radius);
+    color: var(--clinic-muted);
+    text-align: center;
+}
+
+.clinic-service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.clinic-service {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+}
+
+    .clinic-service h2 {
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .clinic-service p {
+        margin: 0;
+        flex: 1 1 auto;
+        font-size: 14px;
+        color: var(--clinic-ink-soft);
+    }
+
+.clinic-price {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--clinic-border);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--clinic-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.clinic-search {
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+
+.clinic-news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.clinic-news-item {
+    padding: 20px 24px;
+}
+
+    .clinic-news-item h2 {
+        font-size: 18px;
+        margin: 6px 0 8px;
+    }
+
+        .clinic-news-item h2 a {
+            color: var(--clinic-ink);
+            text-decoration: none;
+        }
+
+            .clinic-news-item h2 a:hover {
+                color: var(--clinic-primary);
+                text-decoration: underline;
+            }
+
+    .clinic-news-item p {
+        margin: 0;
+        color: var(--clinic-ink-soft);
+    }
+
+.clinic-news-date {
+    display: block;
+    font-size: 13px;
+    color: var(--clinic-muted);
+}
+
+.clinic-pager {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+    .clinic-pager a, .clinic-pager span span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 12px;
+        margin: 0 2px;
+        border: 1px solid var(--clinic-border);
+        border-radius: var(--clinic-radius);
+        background-color: var(--clinic-surface);
+        color: var(--clinic-ink-soft);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .clinic-pager a:hover {
+            background-color: var(--clinic-primary-tint);
+            border-color: var(--clinic-primary-border);
+            color: var(--clinic-primary);
+        }
+
+    .clinic-pager span span {
+        background-color: var(--clinic-primary);
+        border-color: var(--clinic-primary);
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+
+.clinic-article {
+    max-width: 820px;
+    padding: 32px;
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+}
+
+    .clinic-article h1 {
+        margin: 6px 0 12px;
+    }
+
+    .clinic-article .lead {
+        font-size: 17px;
+        color: var(--clinic-ink-soft);
+        margin-bottom: 20px;
+    }
+
+.clinic-article-body {
+    padding-top: 20px;
+    border-top: 1px solid var(--clinic-border);
+    line-height: 1.75;
+    color: var(--clinic-ink);
+}
+
+@media (max-width: 767.98px) {
+    .clinic-article {
+        padding: 20px;
+    }
+}
+/* ===== Dot 2b: Gioi thieu / Lien he / Loi / Khong co quyen ===== */
+.clinic-page-intro {
+    max-width: 720px;
+    font-size: 16px;
+    color: var(--clinic-ink-soft);
+    margin: 0 0 24px;
+}
+
+.clinic-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.clinic-info-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .clinic-info-card h2 {
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .clinic-info-card p, .clinic-info-card address {
+        margin: 0;
+        font-size: 14px;
+        color: var(--clinic-ink-soft);
+        font-style: normal;
+        line-height: 1.7;
+    }
+
+        .clinic-info-card address strong {
+            color: var(--clinic-ink);
+            font-size: 15px;
+        }
+
+.clinic-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--clinic-muted);
+}
+
+.clinic-status-card {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 40px 32px;
+    text-align: center;
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+}
+
+.clinic-status-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .clinic-status-icon.is-error {
+        background-color: var(--clinic-error-bg);
+        color: var(--clinic-error-ink);
+    }
+
+    .clinic-status-icon.is-warning {
+        background-color: var(--clinic-warning-bg);
+        color: var(--clinic-warning-ink);
+    }
+
+.clinic-status-card h1 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: var(--clinic-ink);
+}
+
+.clinic-status-card p {
+    margin: 0 0 24px;
+    color: var(--clinic-ink-soft);
+}
+
+.clinic-status-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 767.98px) {
+    .clinic-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .clinic-status-card {
+        margin: 16px auto;
+        padding: 28px 20px;
+    }
+}
