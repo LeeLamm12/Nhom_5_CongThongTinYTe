@@ -1513,3 +1513,46 @@ textarea.form-control {
         padding: 16px;
     }
 }
+/* ===== Ð?t 4: FrmDoctorAppointments ===== */
+.clinic-filter-doctor {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-doctor .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
+
+.clinic-cancel-box {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.clinic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.clinic-note-cell {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+    .clinic-filter-doctor {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-filter-doctor {
+        grid-template-columns: 1fr;
+    }
+}
