@@ -1625,3 +1625,14 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 }
+/* ===== Đợt 4: FrmAdminNews ===== */
+.clinic-filter-news {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-news .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
