@@ -1,3 +1,36 @@
 <%@ Page Title="Bệnh án của tôi" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmMyRecords.aspx.cs" Inherits="WebsiteYTe.FrmMyRecords" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server"><h2>Bệnh án của tôi</h2><asp:Label ID="lblMsg" runat="server" EnableViewState="false" /><asp:Label ID="lblNoRecords" runat="server" Visible="false" Text="Chưa có bệnh án hoàn tất." CssClass="text-muted" /><asp:Repeater ID="rptRecords" runat="server"><ItemTemplate><article class="card mb-4"><div class="card-header"><strong><%#: Eval("ScheduledAt", "{0:dd/MM/yyyy HH:mm}") %></strong> · Bác sĩ <%#: Eval("DoctorName") %></div><div class="card-body"><h3 class="h6">Chẩn đoán</h3><p><%#: Eval("DiagnosisNotes") %></p><h3 class="h6">Đơn thuốc / hướng dẫn</h3><p><%#: Eval("Prescription") %></p><h4 class="h6 mt-3">Kết quả hình ảnh đã được duyệt</h4><asp:Repeater ID="rptScans" runat="server" DataSource='<%# Eval("Scans") %>'><ItemTemplate><div class="border rounded p-3 mb-2"><asp:Image ID="imgScan" runat="server" ImageUrl='<%# Eval("ImagePath") %>' CssClass="img-fluid mb-2" Style="max-height:300px" AlternateText="Ảnh X-quang" /><p><strong>Kết quả AI:</strong> <%#: Eval("AiLabel") %> (<%#: (Convert.ToDouble(Eval("Confidence")) * 100).ToString("0.##") %>%)</p><p><strong>Kết luận bác sĩ:</strong> <%#: Eval("DoctorConclusion") %></p></div></ItemTemplate></asp:Repeater></div></article></ItemTemplate></asp:Repeater></asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+<h1>Bệnh án của tôi</h1>
+<asp:Label ID="lblMsg" runat="server" EnableViewState="false" />
+<asp:Label ID="lblNoRecords" runat="server" Visible="false" Text="Chưa có bệnh án hoàn tất." CssClass="clinic-empty" />
+<asp:Repeater ID="rptRecords" runat="server">
+<ItemTemplate>
+<article class="card clinic-record">
+    <div class="clinic-record-head">
+        <strong><%#: Eval("ScheduledAt", "{0:dd/MM/yyyy HH:mm}") %></strong>
+        <span>Bác sĩ <%#: Eval("DoctorName") %></span>
+    </div>
+    <div class="clinic-record-body">
+        <h2 class="clinic-section-title">Ghi chú chẩn đoán</h2>
+        <p class="clinic-textbox"><%#: Eval("DiagnosisNotes") %></p>
+        <h2 class="clinic-section-title">Đơn thuốc / hướng dẫn</h2>
+        <p class="clinic-textbox"><%#: Eval("Prescription") %></p>
+        <h2 class="clinic-section-title">Kết quả hình ảnh đã được duyệt</h2>
+        <asp:Repeater ID="rptScans" runat="server" DataSource='<%# Eval("Scans") %>'>
+            <ItemTemplate>
+                <div class="clinic-scan">
+                    <asp:Image ID="imgScan" runat="server" ImageUrl='<%# Eval("ImagePath") %>' CssClass="clinic-scan-img" AlternateText="Ảnh X-quang" />
+                    <div class="clinic-scan-info">
+                        <p><strong>Kết quả AI:</strong> <%#: Eval("AiLabel") %> (<%#: (Convert.ToDouble(Eval("Confidence")) * 100).ToString("0.##") %>%)</p>
+                        <p><strong>Kết luận bác sĩ:</strong> <%#: Eval("DoctorConclusion") %></p>
+                        <p class="clinic-disclaimer">Kết quả AI chỉ mang tính gợi ý. Kết luận của bác sĩ là quyết định cuối cùng.</p>
+                    </div>
+                </div>
+            </ItemTemplate>
+        </asp:Repeater>
+    </div>
+</article>
+</ItemTemplate>
+</asp:Repeater>
+</asp:Content>
