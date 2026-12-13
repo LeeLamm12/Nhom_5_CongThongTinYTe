@@ -1,0 +1,814 @@
+/* ==========================================================================
+   He thong thiet ke giao dien Y te (theo Figma & chuan Bootstrap 5)
+   ========================================================================== */
+
+/* Font Be Vietnam Pro cuc bo (khong phu thuoc mang) */
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-500-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-500-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-500-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-600-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-700-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/be-vietnam-pro-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --clinic-primary: #2563EB;
+    --clinic-primary-hover: #1D4ED8;
+    --clinic-primary-tint: #EFF6FF;
+    --clinic-primary-border: #DBEAFE;
+    --clinic-heading: #1E40AF;
+    --clinic-ink: #0F172A;
+    --clinic-ink-soft: #334155;
+    --clinic-muted: #4B5563;
+    --clinic-success: #10B981;
+    --clinic-success-bg: #DCFCE7;
+    --clinic-success-ink: #065F46;
+    --clinic-warning: #F59E0B;
+    --clinic-warning-bg: #FEF3C7;
+    --clinic-warning-ink: #92400E;
+    --clinic-error: #EF4444;
+    --clinic-error-hover: #DC2626;
+    --clinic-error-bg: #FEE2E2;
+    --clinic-error-ink: #991B1B;
+    --clinic-border: #E5E7EB;
+    --clinic-bg: #F8FAFC;
+    --clinic-surface: #FFFFFF;
+    --clinic-table-head: #EFF6FF;
+    --clinic-radius: 8px;
+    --clinic-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --clinic-sidebar-w: 256px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--clinic-ink);
+    background-color: var(--clinic-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background-color: #DBEAFE;
+    color: #1E3A8A;
+}
+
+a {
+    color: var(--clinic-primary);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--clinic-primary-hover);
+}
+
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--clinic-ink);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+h1, .clinic-page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--clinic-heading);
+    margin-bottom: 20px;
+}
+
+h2, .h4 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--clinic-muted) !important;
+}
+
+/* ---------------- Khung Sidebar + Topbar (MPMain.Master) ---------------- */
+.clinic-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.clinic-sidebar {
+    width: var(--clinic-sidebar-w);
+    flex: 0 0 var(--clinic-sidebar-w);
+    background-color: var(--clinic-surface);
+    border-right: 1px solid var(--clinic-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1030;
+}
+
+.clinic-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    min-height: 64px;
+    border-bottom: 1px solid var(--clinic-border);
+    text-decoration: none;
+    color: var(--clinic-ink);
+}
+
+.clinic-brand:hover {
+    color: var(--clinic-primary);
+}
+
+.clinic-brand-text {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--clinic-heading);
+}
+
+.clinic-nav {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 auto;
+}
+
+.clinic-nav-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--clinic-muted);
+    padding: 12px 12px 4px;
+}
+
+.clinic-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.clinic-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--clinic-radius);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--clinic-ink-soft);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    min-height: 40px;
+}
+
+.clinic-nav-link svg {
+    flex-shrink: 0;
+    color: var(--clinic-muted);
+    transition: color 0.15s ease;
+}
+
+.clinic-nav-link:hover {
+    background-color: #F1F5F9;
+    color: var(--clinic-primary);
+}
+
+.clinic-nav-link:hover svg {
+    color: var(--clinic-primary);
+}
+
+.clinic-nav-link.is-active {
+    background-color: var(--clinic-primary-tint);
+    color: var(--clinic-primary);
+    font-weight: 600;
+}
+
+.clinic-nav-link.is-active svg {
+    color: var(--clinic-primary);
+}
+
+.clinic-main-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.clinic-topbar {
+    height: 64px;
+    background-color: var(--clinic-surface);
+    border-bottom: 1px solid var(--clinic-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.clinic-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    background-color: var(--clinic-surface);
+    color: var(--clinic-ink);
+    cursor: pointer;
+}
+
+.clinic-menu-toggle:hover {
+    background-color: #F1F5F9;
+}
+
+.clinic-topbar-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--clinic-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.clinic-topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clinic-user-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--clinic-radius);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--clinic-ink);
+    background-color: #F8FAFC;
+    border: 1px solid var(--clinic-border);
+    text-decoration: none;
+    min-height: 38px;
+}
+
+.clinic-user-link:hover {
+    background-color: var(--clinic-primary-tint);
+    border-color: var(--clinic-primary-border);
+    color: var(--clinic-primary);
+}
+
+.clinic-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: var(--clinic-radius);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--clinic-ink-soft);
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    text-decoration: none;
+    min-height: 38px;
+}
+
+.clinic-logout-btn:hover {
+    background-color: var(--clinic-error-bg);
+    border-color: #FECACA;
+    color: var(--clinic-error-ink);
+}
+
+.clinic-content {
+    flex: 1 1 auto;
+    padding: 24px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.clinic-footer {
+    background-color: var(--clinic-surface);
+    border-top: 1px solid var(--clinic-border);
+    padding: 20px 24px;
+    font-size: 14px;
+    color: var(--clinic-muted);
+}
+
+.clinic-footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.clinic-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.clinic-footer-links a {
+    color: var(--clinic-ink-soft);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.clinic-footer-links a:hover {
+    color: var(--clinic-primary);
+    text-decoration: underline;
+}
+
+.clinic-sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .clinic-menu-toggle {
+        display: inline-flex;
+    }
+
+    .clinic-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease-out;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    .clinic-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .clinic-sidebar-backdrop.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.4);
+        z-index: 1025;
+    }
+
+    .clinic-topbar {
+        padding: 0 16px;
+    }
+
+    .clinic-content {
+        padding: 16px;
+    }
+}
+
+/* ---------------- Thanh phan Bootstrap & Figma Token ---------------- */
+.card, .clinic-card {
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+}
+
+.card-header {
+    background-color: #F8FAFC;
+    border-bottom: 1px solid var(--clinic-border);
+    padding: 14px 20px;
+    font-weight: 600;
+    color: var(--clinic-heading);
+    border-top-left-radius: var(--clinic-radius);
+    border-top-right-radius: var(--clinic-radius);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.clinic-info-box {
+    background-color: var(--clinic-primary-tint);
+    border: 1px solid var(--clinic-primary-border);
+    border-radius: var(--clinic-radius);
+    padding: 16px 20px;
+}
+
+/* Form controls */
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--clinic-ink);
+    margin-bottom: 6px;
+}
+
+.form-control, .form-select {
+    border: 1px solid #CBD5E1;
+    border-radius: var(--clinic-radius);
+    padding: 9px 12px;
+    font-size: 15px;
+    color: var(--clinic-ink);
+    background-color: var(--clinic-surface);
+    min-height: 42px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea.form-control {
+    min-height: 96px;
+}
+
+.form-control::placeholder {
+    color: #6B7280;
+    opacity: 1;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--clinic-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    outline: none;
+}
+
+/* Buttons */
+.btn {
+    border-radius: var(--clinic-radius);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 16px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-sm {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 13px;
+}
+
+.btn-lg {
+    min-height: 46px;
+    padding: 10px 22px;
+    font-size: 15px;
+}
+
+.btn-primary {
+    background-color: var(--clinic-primary);
+    border-color: var(--clinic-primary);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--clinic-primary-hover);
+    border-color: var(--clinic-primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--clinic-primary);
+    border-color: var(--clinic-primary);
+    background-color: var(--clinic-surface);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--clinic-primary-tint);
+    border-color: var(--clinic-primary-hover);
+    color: var(--clinic-primary-hover);
+}
+
+.btn-success {
+    background-color: var(--clinic-success);
+    border-color: var(--clinic-success);
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+.btn-danger {
+    background-color: var(--clinic-error);
+    border-color: var(--clinic-error);
+}
+
+.btn-danger:hover {
+    background-color: var(--clinic-error-hover);
+    border-color: var(--clinic-error-hover);
+}
+
+.btn-outline-danger {
+    color: #DC2626;
+    border-color: #EF4444;
+    background-color: var(--clinic-surface);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--clinic-error);
+    border-color: var(--clinic-error);
+    color: #FFFFFF;
+}
+
+.btn-outline-secondary {
+    color: var(--clinic-ink-soft);
+    border-color: #CBD5E1;
+    background-color: var(--clinic-surface);
+}
+
+.btn-outline-secondary:hover {
+    background-color: #F1F5F9;
+    border-color: #94A3B8;
+    color: var(--clinic-ink);
+}
+
+.btn-outline-warning {
+    color: #B45309;
+    border-color: #F59E0B;
+    background-color: var(--clinic-surface);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--clinic-warning-bg);
+    border-color: #D97706;
+    color: #78350F;
+}
+
+.btn:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--clinic-primary);
+    outline-offset: 2px;
+}
+
+/* Tables / GridView */
+.clinic-table-wrap {
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+    overflow-x: auto;
+}
+
+.table {
+    margin-bottom: 0;
+    border-color: var(--clinic-border);
+    font-variant-numeric: tabular-nums;
+}
+
+.table > thead > tr > th,
+.table th {
+    background-color: var(--clinic-table-head);
+    color: var(--clinic-heading);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--clinic-border);
+    white-space: nowrap;
+}
+
+.table th a {
+    color: var(--clinic-heading);
+    text-decoration: none;
+}
+
+.table th a:hover {
+    color: var(--clinic-primary);
+    text-decoration: underline;
+}
+
+.table td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    color: var(--clinic-ink);
+    border-bottom: 1px solid var(--clinic-border);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-bg-type: #FFFFFF;
+}
+
+.table-hover > tbody > tr:hover > *,
+.table > tbody > tr:hover > * {
+    background-color: #F8FAFC;
+}
+
+/* Alerts & Validation */
+.alert {
+    border-radius: var(--clinic-radius);
+    border-width: 1px;
+    font-size: 14px;
+    padding: 12px 16px;
+}
+
+.alert-danger {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    color: var(--clinic-error-ink);
+}
+
+.alert-success {
+    background-color: #ECFDF5;
+    border-color: #A7F3D0;
+    color: var(--clinic-success-ink);
+}
+
+.alert-warning {
+    background-color: #FFFBEB;
+    border-color: #FDE68A;
+    color: var(--clinic-warning-ink);
+}
+
+.alert-info {
+    background-color: var(--clinic-primary-tint);
+    border-color: var(--clinic-primary-border);
+    color: var(--clinic-heading);
+}
+
+.text-danger {
+    color: #DC2626 !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Badge trang thai (dong bo UCStatusBadge) */
+.badge {
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.badge.bg-warning {
+    background-color: var(--clinic-warning-bg) !important;
+    color: var(--clinic-warning-ink) !important;
+}
+
+.badge.bg-primary {
+    background-color: #DBEAFE !important;
+    color: #1E40AF !important;
+}
+
+.badge.bg-success {
+    background-color: var(--clinic-success-bg) !important;
+    color: var(--clinic-success-ink) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--clinic-error-bg) !important;
+    color: var(--clinic-error-ink) !important;
+}
+
+.badge.bg-secondary {
+    background-color: #F1F5F9 !important;
+    color: #475569 !important;
+}
+
+/* Auth 2-cot (Login / Register - Dot 2) */
+.clinic-auth-card {
+    max-width: 920px;
+    margin: 16px auto;
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.clinic-auth-aside {
+    background-color: var(--clinic-primary-tint);
+    border-right: 1px solid var(--clinic-primary-border);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.clinic-auth-form {
+    padding: 36px 32px;
+}
+
+@media (max-width: 767.98px) {
+    .clinic-auth-card {
+        grid-template-columns: 1fr;
+    }
+
+    .clinic-auth-aside {
+        border-right: none;
+        border-bottom: 1px solid var(--clinic-primary-border);
+        padding: 24px;
+    }
+
+    .clinic-auth-form {
+        padding: 24px;
+    }
+}
+
+/* Upload zone & AI box (FrmRecord - Dot 4) */
+.clinic-upload-zone {
+    border: 1.5px dashed #93C5FD;
+    background-color: #F8FAFF;
+    border-radius: var(--clinic-radius);
+    padding: 20px;
+}
+
+.clinic-required-star {
+    color: #DC2626;
+    margin-left: 2px;
+}
