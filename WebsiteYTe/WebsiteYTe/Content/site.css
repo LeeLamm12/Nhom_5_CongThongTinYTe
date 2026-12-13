@@ -1275,3 +1275,104 @@ textarea.form-control {
         padding: 28px 20px;
     }
 }
+/* ===== Dot 3a: Danh sach bac si / Dat lich ===== */
+.clinic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+    .clinic-filter .clinic-field {
+        margin: 0;
+        flex: 1 1 220px;
+        max-width: 360px;
+    }
+
+    .clinic-filter .btn {
+        min-width: 96px;
+    }
+
+.clinic-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.clinic-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 1px solid var(--clinic-border);
+    background-color: #F1F5F9;
+}
+
+.table td.text-end, .table th.text-end {
+    text-align: right;
+}
+
+.clinic-form-card {
+    max-width: 820px;
+}
+
+.clinic-kv {
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    background-color: var(--clinic-primary-tint);
+    border: 1px solid var(--clinic-primary-border);
+    border-radius: var(--clinic-radius);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 16px;
+}
+
+    .clinic-kv dt {
+        font-weight: 500;
+        color: var(--clinic-ink-soft);
+    }
+
+    .clinic-kv dd {
+        margin: 0;
+        font-weight: 600;
+        color: var(--clinic-heading);
+    }
+
+.clinic-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.clinic-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--clinic-muted);
+}
+
+.clinic-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+    .clinic-form-actions .btn-primary {
+        min-width: 140px;
+    }
+
+@media (max-width: 767.98px) {
+    .clinic-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clinic-kv {
+        grid-template-columns: 110px 1fr;
+    }
+}
