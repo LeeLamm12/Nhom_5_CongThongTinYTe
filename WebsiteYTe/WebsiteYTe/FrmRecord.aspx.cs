@@ -250,7 +250,7 @@ namespace WebsiteYTe
                     AiLabel = result.Label.Length > 100 ? result.Label.Substring(0, 100) : result.Label,
                     Confidence = result.Confidence,
                     Status = ScanStatus.PendingReview,
-                    ScannedAt = DateTime.Now
+                    ScannedAt = Helper.Now
                 });
                 _contextDB.SaveChanges();
                 ViewState.Remove("PendingImagePath");
@@ -344,7 +344,7 @@ namespace WebsiteYTe
             try
             {
                 scan.Status = status;
-                scan.ReviewedAt = DateTime.Now;
+                scan.ReviewedAt = Helper.Now;
                 if (status == ScanStatus.Approved) scan.DoctorConclusion = note.Length > 1000 ? note.Substring(0, 1000) : note;
                 else scan.RejectReason = note.Length > 500 ? note.Substring(0, 500) : note;
                 _contextDB.SaveChanges();
@@ -359,7 +359,13 @@ namespace WebsiteYTe
             }
         }
 
-        // Xóa lượt chưa duyệt và file ảnh nằm trong thư mục x-ray của ứng dụng.
+        // Chỉ hiển thị ảnh trong thư mục X-quang hoặc ảnh mẫu của ứng dụng.
+        protected string SafeScanPath(object pathValue)
+        {
+            return Helper.SafeScanPath(Convert.ToString(pathValue));
+        }
+
+        // Xóa lượt chưa duyệt và file ảnh tải lên trong thư mục x-ray (giữ nguyên file ảnh mẫu).
         private void DeleteScan(DiagnosticScans scan)
         {
             if (scan.Status == ScanStatus.Approved)
@@ -367,19 +373,20 @@ namespace WebsiteYTe
                 ShowMessage("Không thể xóa lượt đã được duyệt.", true);
                 return;
             }
-            string physicalPath;
-            if (!TryGetSafeImagePath(scan.ImagePath, out physicalPath))
+            bool isSample = Helper.IsSampleScanPath(scan.ImagePath);
+            string physicalPath = null;
+            if (!isSample && !TryGetSafeImagePath(scan.ImagePath, out physicalPath))
             {
                 ShowMessage("Đường dẫn ảnh không hợp lệ; không thể xóa.", true);
                 return;
             }
             try
             {
-                if (File.Exists(physicalPath)) File.Delete(physicalPath);
+                if (!isSample && File.Exists(physicalPath)) File.Delete(physicalPath);
                 _contextDB.DiagnosticScans.Remove(scan);
                 _contextDB.SaveChanges();
                 BindScans();
-                ShowMessage("Đã xóa lượt chẩn đoán và ảnh liên quan.", false);
+                ShowMessage(isSample ? "Đã xóa lượt chẩn đoán." : "Đã xóa lượt chẩn đoán và ảnh liên quan.", false);
             }
             catch (Exception)
             {
@@ -428,14 +435,14 @@ namespace WebsiteYTe
                 _record = new MedicalRecords
                 {
                     AppointmentId = _appointment.AppointmentId,
-                    CreatedAt = DateTime.Now,
+                    CreatedAt = Helper.Now,
                     IsLocked = false
                 };
                 _contextDB.MedicalRecords.Add(_record);
             }
             _record.DiagnosisNotes = txtDiagnosisNotes.Text.Trim();
             _record.Prescription = string.IsNullOrWhiteSpace(txtPrescription.Text) ? null : txtPrescription.Text.Trim();
-            if (!isNew) _record.UpdatedAt = DateTime.Now;
+            if (!isNew) _record.UpdatedAt = Helper.Now;
 
             try
             {

@@ -82,7 +82,11 @@ namespace WebsiteYTe
                 query = query.Where(x => x.Status == status);
             DateTime date;
             if (DateTime.TryParseExact(dateText, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
-                query = query.Where(x => x.ScheduledAt >= date.Date && x.ScheduledAt < date.Date.AddDays(1));
+            {
+                DateTime dayStart = date.Date;
+                DateTime dayEnd = dayStart.AddDays(1);
+                query = query.Where(x => x.ScheduledAt >= dayStart && x.ScheduledAt < dayEnd);
+            }
 
             string sort = ViewState["SortExpression"] as string;
             bool ascending = (ViewState["SortDirection"] as string) != "Descending";
@@ -137,8 +141,8 @@ namespace WebsiteYTe
         // Xử lý xác nhận/hoàn tất/hủy sau khi tải lại lịch thuộc đúng bác sĩ.
         protected void gvAppointments_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            if (e.CommandName != "Confirm" && e.CommandName != "Complete" && e.CommandName != "Cancel") return;
-            if (e.CommandName == "Cancel" && !Page.IsValid) return;
+            if (e.CommandName != "Confirm" && e.CommandName != "Complete" && e.CommandName != "CancelAppointment") return;
+            if (e.CommandName == "CancelAppointment" && !Page.IsValid) return;
 
             int appointmentId;
             if (!int.TryParse(Convert.ToString(e.CommandArgument, CultureInfo.InvariantCulture), out appointmentId))
@@ -190,10 +194,10 @@ namespace WebsiteYTe
                     return;
                 }
                 record.IsLocked = true;
-                record.UpdatedAt = DateTime.Now;
+                record.UpdatedAt = Helper.Now;
                 appointment.Status = AppointmentStatus.Completed;
             }
-            else
+            else if (e.CommandName == "CancelAppointment")
             {
                 if ((appointment.Status != AppointmentStatus.Pending && appointment.Status != AppointmentStatus.Confirmed) || record != null)
                 {

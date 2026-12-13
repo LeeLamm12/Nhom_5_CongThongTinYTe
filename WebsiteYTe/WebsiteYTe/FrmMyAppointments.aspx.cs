@@ -12,7 +12,8 @@ namespace WebsiteYTe
         {
             if (Session["User"] == null) { Response.Redirect("~/Login.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
             if ((Session["Role"] as string) != Roles.Patient) { Response.Redirect("~/FrmAccessDenied.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
-            _patientId = _contextDB.Patients.Where(x => x.UserId == (int)Session["User"]).Select(x => x.PatientId).FirstOrDefault();
+            int userId = (int)Session["User"];
+            _patientId = _contextDB.Patients.Where(x => x.UserId == userId).Select(x => x.PatientId).FirstOrDefault();
             if (_patientId <= 0) { Response.Redirect("~/FrmAccessDenied.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
             if (!IsPostBack) { BindStatuses(); ViewState["Status"] = ""; BindAppointments(); }
         }

@@ -434,3 +434,8 @@ ConnectionStrings.config
 !**/Uploads/.gitkeep
 
 ConnectionStrings.config
+_figma/
+.agent/
+.agents/
+skills-lock.json
+*.diff

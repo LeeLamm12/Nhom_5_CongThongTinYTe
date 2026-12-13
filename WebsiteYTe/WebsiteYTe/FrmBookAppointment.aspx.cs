@@ -32,7 +32,7 @@ namespace WebsiteYTe
 
             if (!IsPostBack)
             {
-                txtDate.Text = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                txtDate.Text = Helper.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
                 LoadDoctor();
                 BindServices();
                 BindAvailableTimes();
@@ -96,8 +96,10 @@ namespace WebsiteYTe
             DateTime date;
             if (doctorId <= 0 || patientId <= 0 || !TryGetDate(out date)) return;
 
+            DateTime dayStart = date.Date;
+            DateTime dayEnd = dayStart.AddDays(1);
             var busy = new HashSet<DateTime>(_contextDB.Appointments
-                .Where(x => x.ScheduledAt >= date.Date && x.ScheduledAt < date.Date.AddDays(1)
+                .Where(x => x.ScheduledAt >= dayStart && x.ScheduledAt < dayEnd
                     && x.Status != AppointmentStatus.Cancelled
                     && (x.DoctorId == doctorId || x.PatientId == patientId))
                 .Select(x => x.ScheduledAt).ToList());
@@ -105,7 +107,7 @@ namespace WebsiteYTe
             foreach (var time in GetAllowedTimes())
             {
                 DateTime slot = date.Date.Add(time);
-                if (slot <= DateTime.Now || busy.Contains(slot)) continue;
+                if (slot <= Helper.Now || busy.Contains(slot)) continue;
                 string value = time.ToString(@"hh\:mm", CultureInfo.InvariantCulture);
                 ddlTime.Items.Add(new ListItem(value, value));
             }
@@ -130,7 +132,7 @@ namespace WebsiteYTe
         protected void cvSlot_ServerValidate(object source, ServerValidateEventArgs args)
         {
             DateTime scheduledAt;
-            args.IsValid = TryGetScheduledAt(out scheduledAt) && scheduledAt > DateTime.Now && GetAllowedTimes().Contains(scheduledAt.TimeOfDay);
+            args.IsValid = TryGetScheduledAt(out scheduledAt) && scheduledAt > Helper.Now && GetAllowedTimes().Contains(scheduledAt.TimeOfDay);
         }
 
         // Lưu lịch sau khi kiểm tra lại dữ liệu trên server và xử lý tranh chấp BR-21.
@@ -143,7 +145,7 @@ namespace WebsiteYTe
             int patientId = GetPatientId();
             int serviceId;
             if (doctorId <= 0 || patientId <= 0 || !int.TryParse(ddlService.SelectedValue, out serviceId)
-                || !TryGetScheduledAt(out scheduledAt) || scheduledAt <= DateTime.Now || !GetAllowedTimes().Contains(scheduledAt.TimeOfDay))
+                || !TryGetScheduledAt(out scheduledAt) || scheduledAt <= Helper.Now || !GetAllowedTimes().Contains(scheduledAt.TimeOfDay))
             {
                 lblMsg.CssClass = "text-danger d-block mb-3";
                 lblMsg.Text = "Thông tin đặt lịch không hợp lệ. Vui lòng chọn lại.";

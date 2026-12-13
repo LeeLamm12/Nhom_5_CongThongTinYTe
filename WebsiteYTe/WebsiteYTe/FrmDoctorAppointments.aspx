@@ -34,16 +34,16 @@
     <asp:GridView ID="gvAppointments" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="10" AllowSorting="true" DataKeyNames="AppointmentId" CssClass="table table-striped table-hover align-middle" OnPageIndexChanging="gvAppointments_PageIndexChanging" OnSorting="gvAppointments_Sorting" OnRowCommand="gvAppointments_RowCommand" EmptyDataText="Chưa có lịch khám phù hợp.">
         <Columns>
             <asp:BoundField DataField="ScheduledAt" HeaderText="Ngày giờ" SortExpression="ScheduledAt" DataFormatString="{0:dd/MM/yyyy HH:mm}" HtmlEncode="true" />
-            <asp:TemplateField HeaderText="Bệnh nhân" SortExpression="PatientName"><ItemTemplate><%: Eval("PatientName") %></ItemTemplate></asp:TemplateField>
-            <asp:TemplateField HeaderText="Dịch vụ"><ItemTemplate><%: Eval("ServiceName") %></ItemTemplate></asp:TemplateField>
+            <asp:TemplateField HeaderText="Bệnh nhân" SortExpression="PatientName"><ItemTemplate><%#: Eval("PatientName") %></ItemTemplate></asp:TemplateField>
+            <asp:TemplateField HeaderText="Dịch vụ"><ItemTemplate><%#: Eval("ServiceName") %></ItemTemplate></asp:TemplateField>
             <asp:TemplateField HeaderText="Trạng thái" SortExpression="Status"><ItemTemplate><uc:StatusBadge ID="ucStatus" runat="server" Status='<%# Eval("Status") %>' /></ItemTemplate></asp:TemplateField>
-            <asp:TemplateField HeaderText="Ghi chú"><ItemTemplate><%: Eval("Notes") %></ItemTemplate></asp:TemplateField>
-            <asp:TemplateField HeaderText="Lý do hủy"><ItemTemplate><%: Eval("CancelReason") %></ItemTemplate></asp:TemplateField>
+            <asp:TemplateField HeaderText="Ghi chú"><ItemTemplate><%#: Eval("Notes") %></ItemTemplate></asp:TemplateField>
+            <asp:TemplateField HeaderText="Lý do hủy"><ItemTemplate><%#: Eval("CancelReason") %></ItemTemplate></asp:TemplateField>
             <asp:TemplateField HeaderText="Thao tác">
                 <ItemTemplate>
                     <asp:LinkButton ID="btnConfirm" runat="server" Text="Xác nhận" CssClass="btn btn-sm btn-primary me-1" CommandName="Confirm" CommandArgument='<%# Eval("AppointmentId") %>' Visible='<%# CanConfirm(Eval("Status")) %>' CausesValidation="false" />
                     <asp:LinkButton ID="btnComplete" runat="server" Text="Hoàn tất" CssClass="btn btn-sm btn-success me-1" CommandName="Complete" CommandArgument='<%# Eval("AppointmentId") %>' Visible='<%# CanComplete(Eval("Status")) %>' CausesValidation="false" />
-                    <asp:LinkButton ID="btnCancel" runat="server" Text="Hủy" CssClass="btn btn-sm btn-outline-danger me-1" CommandName="Cancel" CommandArgument='<%# Eval("AppointmentId") %>' Visible='<%# CanCancel(Eval("Status"), Eval("HasMedicalRecord")) %>' ValidationGroup="cancel" />
+                    <asp:LinkButton ID="btnCancel" runat="server" Text="Hủy" CssClass="btn btn-sm btn-outline-danger me-1" CommandName="CancelAppointment" CommandArgument='<%# Eval("AppointmentId") %>' Visible='<%# CanCancel(Eval("Status"), Eval("HasMedicalRecord")) %>' ValidationGroup="cancel" />
                     <asp:HyperLink ID="hplRecord" runat="server" Text="Khám/Bệnh án" CssClass="btn btn-sm btn-outline-secondary" NavigateUrl='<%# "~/FrmRecord.aspx?appointmentId=" + Eval("AppointmentId") %>' Visible='<%# CanOpenRecord(Eval("Status")) %>' />
                 </ItemTemplate>
             </asp:TemplateField>

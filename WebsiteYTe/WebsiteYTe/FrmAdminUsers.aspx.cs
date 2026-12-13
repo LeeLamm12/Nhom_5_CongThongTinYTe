@@ -58,7 +58,8 @@ namespace WebsiteYTe
         {
             var doctor = _contextDB.Doctors.Include("Users").FirstOrDefault(x => x.UserId == userId); if (doctor == null) { ShowMessage("Không tìm thấy hồ sơ bác sĩ.", true); return; }
             hfEditUserId.Value = userId.ToString(); lblFormTitle.Text = "Sửa thông tin bác sĩ"; txtFullName.Text = doctor.Users.FullName; txtEmail.Text = doctor.Users.Email; txtSpecialty.Text = doctor.Specialty; txtLicense.Text = doctor.LicenseNumber; ddlDepartment.SelectedValue = doctor.DepartmentId.ToString(); txtTempPassword.Text = ""; rfvTempPassword.Enabled = false; revTempPassword.Enabled = false;
-            if (!string.IsNullOrWhiteSpace(doctor.AvatarPath)) { imgAvatarPreview.ImageUrl = doctor.AvatarPath; imgAvatarPreview.Visible = true; imgAvatarPreview.Style.Remove("display"); }
+            if (!string.IsNullOrWhiteSpace(doctor.AvatarPath) && doctor.AvatarPath.StartsWith("~/Uploads/avatars/", StringComparison.OrdinalIgnoreCase) && !doctor.AvatarPath.Contains("..") && !doctor.AvatarPath.Contains("\\")) { imgAvatarPreview.ImageUrl = doctor.AvatarPath; imgAvatarPreview.Visible = true; imgAvatarPreview.Style.Remove("display"); }
+            else { imgAvatarPreview.ImageUrl = ""; imgAvatarPreview.Style["display"] = "none"; }
         }
         // Tạo hoặc cập nhật bác sĩ, tài khoản và ảnh đại diện.
         protected void btnSaveDoctor_Click(object sender, EventArgs e)
@@ -107,7 +108,7 @@ namespace WebsiteYTe
                 user.IsLocked = !user.IsLocked;
                 if (user.IsLocked)
                 {
-                    DateTime now = DateTime.Now; var appointments = _contextDB.Appointments.Where(x => x.ScheduledAt > now && (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.Confirmed) && !x.MedicalRecords.Any());
+                    DateTime now = Helper.Now; var appointments = _contextDB.Appointments.Where(x => x.ScheduledAt > now && (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.Confirmed) && !x.MedicalRecords.Any());
                     if (user.Role == Roles.Doctor) { var ids = _contextDB.Doctors.Where(x => x.UserId == userId).Select(x => x.DoctorId); appointments = appointments.Where(x => ids.Contains(x.DoctorId)); }
                     else if (user.Role == Roles.Patient) { var ids = _contextDB.Patients.Where(x => x.UserId == userId).Select(x => x.PatientId); appointments = appointments.Where(x => ids.Contains(x.PatientId)); }
                     foreach (var a in appointments.ToList()) { a.Status = AppointmentStatus.Cancelled; a.CancelledBy = CancelledBy.System; a.CancelReason = "Tài khoản bị khóa bởi quản trị viên."; }
@@ -135,7 +136,7 @@ namespace WebsiteYTe
         private bool TryMapAvatar(string path, out string physical) { physical = null; if (string.IsNullOrWhiteSpace(path) || !path.StartsWith("~/Uploads/avatars/", StringComparison.OrdinalIgnoreCase)) return false; try { string root = Path.GetFullPath(Server.MapPath("~/Uploads/avatars/")); string file = Path.GetFullPath(Server.MapPath(path)); if (!file.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return false; physical = file; return true; } catch (Exception) { return false; } }
         // Xóa trạng thái sửa và làm trống biểu mẫu.
         protected void btnClear_Click(object sender, EventArgs e) { ClearForm(); }
-        private void ClearForm() { hfEditUserId.Value = "0"; lblFormTitle.Text = "Thêm bác sĩ"; txtFullName.Text = ""; txtEmail.Text = ""; txtTempPassword.Text = ""; txtSpecialty.Text = ""; txtLicense.Text = ""; imgAvatarPreview.Visible = true; imgAvatarPreview.ImageUrl = ""; imgAvatarPreview.Style["display"] = "none"; rfvTempPassword.Enabled = true; revTempPassword.Enabled = true; }
+        private void ClearForm() { hfEditUserId.Value = "0"; lblFormTitle.Text = "Thêm bác sĩ"; txtFullName.Text = ""; txtEmail.Text = ""; txtTempPassword.Text = ""; txtSpecialty.Text = ""; txtLicense.Text = ""; if (ddlDepartment.Items.Count > 0) ddlDepartment.SelectedIndex = 0; imgAvatarPreview.Visible = true; imgAvatarPreview.ImageUrl = ""; imgAvatarPreview.Style["display"] = "none"; rfvTempPassword.Enabled = true; revTempPassword.Enabled = true; }
         // Hiển thị thông báo đã mã hóa cho quản trị viên.
         private void ShowMessage(string message, bool error) { lblMsg.CssClass = error ? "alert alert-danger d-block" : "alert alert-success d-block"; lblMsg.Text = Server.HtmlEncode(message); }
     }

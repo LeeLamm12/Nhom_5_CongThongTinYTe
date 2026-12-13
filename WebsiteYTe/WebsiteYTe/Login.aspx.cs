@@ -25,14 +25,14 @@ namespace WebsiteYTe
             {
                 var user = db.Users.FirstOrDefault(x => x.Email == email);
                 if (user == null) { lblMsg.Text = "Sai email hoặc mật khẩu."; return; }
-                if (user.LockoutUntil > DateTime.Now) { lblMsg.Text = "Sai quá nhiều lần. Thử lại sau ít phút."; return; }
+                if (user.LockoutUntil > Helper.Now) { lblMsg.Text = "Sai quá nhiều lần. Thử lại sau ít phút."; return; }
 
                 if (user.PasswordHash != Helper.Hash(user.PasswordSalt, txtMK.Text))
                 {
                     lblMsg.Text = "Sai email hoặc mật khẩu.";
                     if (++user.FailedLoginCount >= 5)   // BR-33
                     {
-                        user.LockoutUntil = DateTime.Now.AddMinutes(5);
+                        user.LockoutUntil = Helper.Now.AddMinutes(5);
                         user.FailedLoginCount = 0;
                         lblMsg.Text = "Sai 5 lần, tạm khóa đăng nhập 5 phút.";
                     }
@@ -47,12 +47,14 @@ namespace WebsiteYTe
 
                 // BR-32: chỉ lưu email
                 Response.Cookies.Add(new HttpCookie("RememberEmail", chkRemember.Checked ? user.Email : "")
-                { HttpOnly = true, Expires = DateTime.Now.AddDays(chkRemember.Checked ? 7 : -1) });
+                { HttpOnly = true, Expires = Helper.Now.AddDays(chkRemember.Checked ? 7 : -1) });
 
                 Session["User"] = user.UserId;
                 Session["Role"] = user.Role;
                 Session["FullName"] = user.FullName;
-                Response.Redirect("Default.aspx");
+                Response.Redirect("Default.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
             }
         }
     }

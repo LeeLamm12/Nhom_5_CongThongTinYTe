@@ -66,9 +66,9 @@
             <div class="card-body">
                 <asp:GridView ID="gvScans" runat="server" AutoGenerateColumns="false" DataKeyNames="ScanId" CssClass="table table-striped align-middle" GridLines="None" OnRowCommand="gvScans_RowCommand" OnRowDataBound="gvScans_RowDataBound" EmptyDataText="Chưa có lượt chẩn đoán.">
                     <Columns>
-                        <asp:ImageField DataImageUrlField="ImagePath" HeaderText="Ảnh" ControlStyle-Width="100" ControlStyle-CssClass="img-thumbnail" AlternateText="Ảnh X-quang" />
+                        <asp:TemplateField HeaderText="Ảnh"><ItemTemplate><asp:Image ID="imgScan" runat="server" ImageUrl='<%# SafeScanPath(Eval("ImagePath")) %>' Width="100" CssClass="img-thumbnail" AlternateText="Ảnh X-quang" /></ItemTemplate></asp:TemplateField>
                         <asp:BoundField DataField="AiLabel" HeaderText="Kết quả AI" HtmlEncode="true" />
-                        <asp:TemplateField HeaderText="Độ tin cậy"><ItemTemplate><%: (Convert.ToDouble(Eval("Confidence")) * 100).ToString("0.##") %>%</ItemTemplate></asp:TemplateField>
+                        <asp:TemplateField HeaderText="Độ tin cậy"><ItemTemplate><%#: (Convert.ToDouble(Eval("Confidence")) * 100).ToString("0.##") %>%</ItemTemplate></asp:TemplateField>
                         <asp:TemplateField HeaderText="Trạng thái"><ItemTemplate><uc:StatusBadge ID="badgeScan" runat="server" Status='<%# Eval("Status") %>' /></ItemTemplate></asp:TemplateField>
                         <asp:BoundField DataField="DoctorConclusion" HeaderText="Kết luận" HtmlEncode="true" />
                         <asp:BoundField DataField="RejectReason" HeaderText="Lý do bác bỏ" HtmlEncode="true" />
@@ -103,9 +103,9 @@
                 <HeaderTemplate><div class="list-group"></HeaderTemplate>
                 <ItemTemplate>
                     <article class="list-group-item">
-                        <div class="fw-semibold"><%: Eval("ScheduledAt", "{0:dd/MM/yyyy HH:mm}") %></div>
-                        <div><strong>Chẩn đoán:</strong> <%: Eval("DiagnosisNotes") %></div>
-                        <div><strong>Đơn thuốc:</strong> <%: Eval("Prescription") %></div>
+                        <div class="fw-semibold"><%#: Eval("ScheduledAt", "{0:dd/MM/yyyy HH:mm}") %></div>
+                        <div><strong>Chẩn đoán:</strong> <%#: Eval("DiagnosisNotes") %></div>
+                        <div><strong>Đơn thuốc:</strong> <%#: Eval("Prescription") %></div>
                     </article>
                 </ItemTemplate>
                 <FooterTemplate></div></FooterTemplate>

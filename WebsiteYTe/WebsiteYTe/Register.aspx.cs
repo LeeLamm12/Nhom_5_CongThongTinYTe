@@ -26,7 +26,9 @@ namespace WebsiteYTe
                 db.Patients.Add(new Patient { User = user });
                 db.SaveChanges();
             }
-            Response.Redirect("Login.aspx");
+            Response.Redirect("Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+            return;
         }
     }
 }

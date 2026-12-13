@@ -1,4 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bản mẫu chuỗi kết nối CSDL (không chứa mật khẩu thật).
+  Cách tạo file thật: chép file này thành "ConnectionStrings.config" (cùng thư mục với Web.config),
+  rồi sửa "data source" theo tên SQL Server trên máy bạn (ví dụ .\SQLEXPRESS).
+-->
 <connectionStrings>
 	<add name="ClinicDB" connectionString="data source=TEN_MAY_CUA_BAN\SQLEXPRESS;initial catalog=ClinicDB;integrated security=True;trustservercertificate=True;MultipleActiveResultSets=True;App=EntityFramework" providerName="System.Data.SqlClient" />
 </connectionStrings>

@@ -19,6 +19,13 @@ namespace WebsiteYTe
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
+            if ((Session["Role"] as string) != RequiredRole)
+            {
+                Response.Redirect("~/FrmAccessDenied.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
+            _userId = (int)Session["User"];
 
             if (!IsPostBack)
             {

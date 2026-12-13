@@ -15,7 +15,7 @@ namespace WebsiteYTe
   protected void Page_Load(object sender, EventArgs e)
   {
    if (Session["User"] == null) { Response.Redirect("~/Login.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
-   rvDateOfBirth.MaximumValue = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+   rvDateOfBirth.MaximumValue = Helper.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
    if (!IsPostBack) { BindBloodTypes(); LoadProfile(); }
   }
   // Nạp các nhóm máu cho bệnh nhân.
@@ -42,7 +42,7 @@ namespace WebsiteYTe
    DateTime dob = DateTime.MinValue; string phone = txtPhone.Text.Trim(); string address = txtAddress.Text.Trim();
    if (user.Role == Roles.Patient)
    {
-    if (!string.IsNullOrWhiteSpace(txtDateOfBirth.Text) && (!DateTime.TryParseExact(txtDateOfBirth.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out dob) || dob.Date < new DateTime(1900, 1, 1) || dob.Date > DateTime.Today)) { ShowMessage("Ngày sinh phải từ năm 1900 đến hiện tại.", true); return; }
+    if (!string.IsNullOrWhiteSpace(txtDateOfBirth.Text) && (!DateTime.TryParseExact(txtDateOfBirth.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out dob) || dob.Date < new DateTime(1900, 1, 1) || dob.Date > Helper.Today)) { ShowMessage("Ngày sinh phải từ năm 1900 đến hiện tại.", true); return; }
     if (phone.Length > 0 && !Regex.IsMatch(phone, "^0[0-9]{9}$")) { ShowMessage("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.", true); return; }
     if (address.Length > 200 || (ddlBloodType.SelectedValue.Length > 0 && ddlBloodType.Items.FindByValue(ddlBloodType.SelectedValue) == null)) { ShowMessage("Địa chỉ hoặc nhóm máu không hợp lệ.", true); return; }
    }
@@ -54,7 +54,7 @@ namespace WebsiteYTe
      var patient = _contextDB.Patients.FirstOrDefault(x => x.UserId == userId); if (patient == null) { patient = new Patient { UserId = userId }; _contextDB.Patients.Add(patient); }
      patient.DateOfBirth = string.IsNullOrWhiteSpace(txtDateOfBirth.Text) ? (DateTime?)null : dob.Date; patient.Phone = phone.Length == 0 ? null : phone; patient.Address = address.Length == 0 ? null : address; patient.BloodType = ddlBloodType.SelectedValue.Length == 0 ? null : ddlBloodType.SelectedValue;
     }
-    _contextDB.SaveChanges(); ShowMessage("Đã lưu hồ sơ.", false);
+    _contextDB.SaveChanges(); Session["FullName"] = fullName; ShowMessage("Đã lưu hồ sơ.", false);
    }
    catch (DbUpdateException) { ShowMessage("Thông tin hồ sơ không hợp lệ hoặc vượt giới hạn dữ liệu.", true); }
    catch (Exception) { ShowMessage("Không thể lưu hồ sơ lúc này. Vui lòng thử lại.", true); }

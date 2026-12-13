@@ -13,7 +13,8 @@ namespace WebsiteYTe
         {
             if (Session["User"] == null) { Response.Redirect("~/Login.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
             if ((Session["Role"] as string) != Roles.Patient) { Response.Redirect("~/FrmAccessDenied.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
-            _patientId = _contextDB.Patients.Where(x => x.UserId == (int)Session["User"]).Select(x => x.PatientId).FirstOrDefault();
+            int userId = (int)Session["User"];
+            _patientId = _contextDB.Patients.Where(x => x.UserId == userId).Select(x => x.PatientId).FirstOrDefault();
             if (_patientId <= 0) { Response.Redirect("~/FrmAccessDenied.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
             if (!IsPostBack) BindRecords();
         }
@@ -34,8 +35,8 @@ namespace WebsiteYTe
             lblNoRecords.Visible = rows.Count == 0 && !filter;
             if (filter && rows.Count == 0) { lblMsg.CssClass = "alert alert-info d-block"; lblMsg.Text = Server.HtmlEncode("Không tìm thấy bệnh án đã hoàn tất."); }
         }
-        // Chỉ hiện ảnh trong thư mục ảnh X-quang dự án.
-        private string SafeScanPath(string path) { return !string.IsNullOrWhiteSpace(path) && path.StartsWith("~/Uploads/xray/", StringComparison.OrdinalIgnoreCase) && !path.Contains("..") ? path : "~/Content/image-placeholder.svg"; }
+        // Chỉ hiện ảnh trong thư mục ảnh X-quang dự án hoặc ảnh mẫu.
+        private string SafeScanPath(string path) { return Helper.SafeScanPath(path); }
         // Dữ liệu an toàn đã lọc để hiển thị cho bệnh nhân.
         private sealed class RecordView { public DateTime ScheduledAt { get; set; } public string DoctorName { get; set; } public string DiagnosisNotes { get; set; } public string Prescription { get; set; } public List<ScanView> Scans { get; set; } }
         // Chỉ chứa các trường công khai của lượt đã duyệt.
