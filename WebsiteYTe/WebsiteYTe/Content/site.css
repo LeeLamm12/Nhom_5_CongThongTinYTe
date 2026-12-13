@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    He thong thiet ke giao dien Y te (theo Figma & chuan Bootstrap 5)
    ========================================================================== */
 
@@ -1513,7 +1513,7 @@ textarea.form-control {
         padding: 16px;
     }
 }
-/* ===== �?t 4: FrmDoctorAppointments ===== */
+/* ===== Đợt 4: FrmDoctorAppointments ===== */
 .clinic-filter-doctor {
     display: grid;
     grid-template-columns: 2fr 1.3fr 1.3fr auto;
@@ -1556,7 +1556,7 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 }
-/* ===== �?t 4: FrmAdminUsers ===== */
+/* ===== Đợt 4: FrmAdminUsers ===== */
 .clinic-filter-admin {
     display: grid;
     grid-template-columns: 2fr 1.2fr 1.2fr auto;
@@ -1605,6 +1605,23 @@ textarea.form-control {
 
 @media (max-width: 575.98px) {
     .clinic-filter-admin {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Đợt 4: FrmAdminServices ===== */
+.clinic-filter-service {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-service .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
+
+@media (max-width: 575.98px) {
+    .clinic-filter-service {
         grid-template-columns: 1fr;
     }
 }
