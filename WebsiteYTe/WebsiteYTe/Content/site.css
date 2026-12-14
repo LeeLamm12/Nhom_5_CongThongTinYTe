@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    He thong thiet ke giao dien Y te (theo Figma & chuan Bootstrap 5)
    ========================================================================== */
 
@@ -1513,3 +1513,126 @@ textarea.form-control {
         padding: 16px;
     }
 }
+/* ===== Đợt 4: FrmDoctorAppointments ===== */
+.clinic-filter-doctor {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-doctor .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
+
+.clinic-cancel-box {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.clinic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.clinic-note-cell {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+    .clinic-filter-doctor {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-filter-doctor {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Đợt 4: FrmAdminUsers ===== */
+.clinic-filter-admin {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-admin .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
+
+.clinic-state-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+    .clinic-state-pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .clinic-state-pill.is-active {
+        background: #DCFCE7;
+        color: #15803D;
+    }
+
+    .clinic-state-pill.is-locked {
+        background: #F1F5F9;
+        color: #6B7280;
+    }
+
+@media (max-width: 991.98px) {
+    .clinic-filter-admin {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-filter-admin {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Đợt 4: FrmAdminServices ===== */
+.clinic-filter-service {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-service .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
+
+@media (max-width: 575.98px) {
+    .clinic-filter-service {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Đợt 4: FrmAdminNews ===== */
+.clinic-filter-news {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-news .clinic-filter-submit .btn {
+        min-width: 96px;
+    }
