@@ -1636,3 +1636,350 @@ textarea.form-control {
     .clinic-filter-news .clinic-filter-submit .btn {
         min-width: 96px;
     }
+/* ===== Đợt 4: FrmAdminStats ===== */
+.clinic-filter-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+    .clinic-filter-stats .clinic-filter-submit {
+        display: flex;
+        gap: 8px;
+    }
+
+.clinic-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.clinic-kpi {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.clinic-kpi-label {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.clinic-kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1D4ED8;
+}
+
+.clinic-stat-card {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.clinic-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+    .clinic-stat-grid .clinic-stat-card {
+        margin-bottom: 0;
+    }
+
+.clinic-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.clinic-bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 56px;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.clinic-bar-label {
+    overflow-wrap: anywhere;
+}
+
+.clinic-bar-track {
+    height: 10px;
+    background: #E8F0FE;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.clinic-bar-fill {
+    display: block;
+    height: 100%;
+    background: #2563EB;
+    border-radius: 999px;
+}
+
+.clinic-bar-value {
+    text-align: right;
+    font-weight: 600;
+}
+
+.clinic-columns {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 0 28px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E5E7EB;
+    overflow-x: auto;
+}
+
+.clinic-col {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 28px;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.clinic-col-fill {
+    display: block;
+    width: 100%;
+    background: #2563EB;
+    border-radius: 4px 4px 0 0;
+}
+
+.clinic-col:hover .clinic-col-fill {
+    background: #1D4ED8;
+}
+
+.clinic-col-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -24px;
+    text-align: center;
+    font-size: 12px;
+    color: #6B7280;
+    white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+    .clinic-kpi-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .clinic-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-filter-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .clinic-kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .clinic-bar-row {
+        grid-template-columns: 100px 1fr 44px;
+    }
+}
+/* ===== Đợt 4: FrmRecord ===== */
+.clinic-rec-back {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #2563EB;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .clinic-rec-back:hover {
+        color: #1D4ED8;
+        text-decoration: underline;
+    }
+
+.clinic-rec-section {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.clinic-rec-head {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 16px;
+}
+
+.clinic-rec-body {
+    padding: 16px;
+}
+
+.clinic-rec-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+    margin: 0;
+}
+
+    .clinic-rec-info > div {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 12px;
+    }
+
+    .clinic-rec-info dt {
+        font-weight: 400;
+        color: #6B7280;
+    }
+
+    .clinic-rec-info dd {
+        margin: 0;
+        font-weight: 500;
+    }
+
+.clinic-rec-actions-end {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.clinic-upload-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+    .clinic-upload-row .form-control {
+        flex: 1 1 auto;
+    }
+
+.clinic-rec-preview {
+    margin-top: 16px;
+}
+
+.clinic-rec-review {
+    margin-top: 16px;
+    border-top: 1px solid #E5E7EB;
+    padding-top: 16px;
+}
+
+.clinic-rec-review-title {
+    font-weight: 600;
+    color: #1D4ED8;
+    margin-bottom: 12px;
+}
+
+.clinic-rec-review-block {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.clinic-rec-review-heading {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+    .clinic-rec-review-heading.is-approve {
+        color: #15803D;
+    }
+
+    .clinic-rec-review-heading.is-reject {
+        color: #B91C1C;
+    }
+
+.clinic-rec-read-title {
+    font-weight: 600;
+    margin: 8px 0 6px;
+}
+
+.clinic-rec-readbox {
+    background: #F8FAFC;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.clinic-rec-history {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.clinic-rec-history-item {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+}
+
+.clinic-rec-history-date {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 767.98px) {
+    .clinic-rec-info {
+        grid-template-columns: 1fr;
+    }
+
+        .clinic-rec-info > div {
+            grid-template-columns: 110px 1fr;
+        }
+
+    .clinic-upload-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+/* ===== Đợt 4: UCStatusBadge (tùy chọn, ghi đè kiểu badge) ===== */
+.clinic-table-wrap .badge {
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .clinic-table-wrap .badge.bg-warning {
+        background: #FEF3C7 !important;
+        color: #B45309 !important;
+    }
+
+    .clinic-table-wrap .badge.bg-primary {
+        background: #DBEAFE !important;
+        color: #1D4ED8 !important;
+    }
+
+    .clinic-table-wrap .badge.bg-success {
+        background: #DCFCE7 !important;
+        color: #15803D !important;
+    }
+
+    .clinic-table-wrap .badge.bg-danger {
+        background: #FEE2E2 !important;
+        color: #B91C1C !important;
+    }
+
+    .clinic-table-wrap .badge.bg-secondary {
+        background: #F1F5F9 !important;
+        color: #6B7280 !important;
+    }
