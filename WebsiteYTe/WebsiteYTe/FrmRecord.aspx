@@ -58,7 +58,7 @@
                 <div class="clinic-upload-zone">
                     <div class="clinic-upload-row">
                         <asp:FileUpload ID="fuImage" runat="server" CssClass="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
-                        <asp:Button ID="btnUploadImage" runat="server" Text="Tải ảnh lên" CssClass="btn btn-outline-primary" OnClick="btnUploadImage_Click" CausesValidation="false" />
+                        <asp:Button ID="btnUploadImage" runat="server" Text="Tải ảnh lên" CssClass="btn btn-outline-primary" OnClick="btnUploadImage_Click" CausesValidation="false" OnClientClick="return checkImageSize();" />
                     </div>
                     <div class="clinic-hint">Chỉ nhận ảnh JPG hoặc PNG, tối đa 10 MB.</div>
                 </div>
@@ -141,4 +141,14 @@
             </div>
         </div>
     </asp:Panel>
+    <script>
+    function checkImageSize() {
+        var input = document.getElementById('<%= fuImage.ClientID %>');
+        if (input.files && input.files.length > 0 && input.files[0].size > 10 * 1024 * 1024) {
+            alert('Ảnh phải có dung lượng tối đa 10 MB.');
+            return false;
+        }
+        return true;
+    }
+    </script>
 </asp:Content>

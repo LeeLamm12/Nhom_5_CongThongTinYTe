@@ -29,7 +29,8 @@ namespace WebsiteYTe.Code
             return !string.IsNullOrWhiteSpace(path)
                 && !path.Contains("..")
                 && !path.Contains("\\")
-                && path.StartsWith("~/Uploads/mau_", StringComparison.OrdinalIgnoreCase);
+                && (path.StartsWith("~/Uploads/mau_", StringComparison.OrdinalIgnoreCase)
+                    || path.StartsWith("~/Uploads/X-Ray", StringComparison.OrdinalIgnoreCase));
         }
     }
 }

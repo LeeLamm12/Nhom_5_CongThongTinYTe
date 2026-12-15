@@ -13,7 +13,7 @@
     </div>
     <asp:Button ID="btnSearch" runat="server" Text="Tìm" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
 </div>
-<asp:ListView ID="lsvDoctors" runat="server" DataKeyNames="DoctorId">
+<asp:ListView ID="lsvDoctors" runat="server" DataKeyNames="DoctorId" OnPagePropertiesChanging="dpDoctors_PagePropertiesChanging">
     <LayoutTemplate>
         <div class="clinic-table-wrap">
             <table class="table table-hover">
@@ -33,7 +33,7 @@
     <EmptyDataTemplate><p class="clinic-empty">Chưa có bác sĩ phù hợp.</p></EmptyDataTemplate>
 </asp:ListView>
 <div class="clinic-pager">
-    <asp:DataPager ID="dpDoctors" runat="server" PagedControlID="lsvDoctors" PageSize="6" OnPagePropertiesChanging="dpDoctors_PagePropertiesChanging">
+    <asp:DataPager ID="dpDoctors" runat="server" PagedControlID="lsvDoctors" PageSize="6">
         <Fields><asp:NumericPagerField ButtonCount="7" /></Fields>
     </asp:DataPager>
 </div>

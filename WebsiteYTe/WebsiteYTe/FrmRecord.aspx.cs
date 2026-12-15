@@ -48,6 +48,8 @@ namespace WebsiteYTe
             BindOlderRecords();
             BindScans();
             if (!IsPostBack) PopulateRecordFields();
+            if (!IsPostBack && Request.QueryString["toolarge"] == "1")
+                ShowMessage("Ảnh quá lớn. Chỉ nhận ảnh JPG hoặc PNG tối đa 10 MB.", true);
         }
 
         // Tải lịch chỉ khi lịch đó thuộc bác sĩ đăng nhập.
