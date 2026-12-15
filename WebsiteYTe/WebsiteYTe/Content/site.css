@@ -2485,3 +2485,24 @@ h1, .clinic-page-title {
 .clinic-table-wrap .table-hover {
     --bs-table-hover-bg: var(--clinic-primary-tint);
 }
+/* ===== Đợt 5e: Thẻ thông tin (Giới thiệu, Liên hệ): biểu tượng nằm cạnh tiêu đề (sửa theo Impeccable) ===== */
+.clinic-info-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: center;
+}
+
+    .clinic-info-card .clinic-feature-icon {
+        margin-bottom: 0;
+    }
+
+    .clinic-info-card h2 {
+        margin: 0;
+    }
+
+    .clinic-info-card p,
+    .clinic-info-card address {
+        grid-column: 1 / -1;
+    }
