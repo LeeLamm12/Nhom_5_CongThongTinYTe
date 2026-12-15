@@ -1,4 +1,4 @@
-<%@ Page Title="Thống kê" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmAdminStats.aspx.cs" Inherits="WebsiteYTe.FrmAdminStats" %>
+﻿<%@ Page Title="Thống kê" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmAdminStats.aspx.cs" Inherits="WebsiteYTe.FrmAdminStats" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <h2 class="mb-3">Thống kê tổng hợp</h2>
@@ -47,22 +47,42 @@
         <div class="clinic-card clinic-stat-card">
             <h3 class="clinic-section-title">Lịch hẹn theo trạng thái</h3>
             <asp:Literal ID="litStatusChart" runat="server" EnableViewState="false" />
-            <asp:GridView ID="gvByStatus" runat="server" AutoGenerateColumns="true" GridLines="None" CssClass="table table-sm" />
+            <asp:GridView ID="gvByStatus" runat="server" AutoGenerateColumns="false" GridLines="None" CssClass="table table-sm">
+                <Columns>
+                    <asp:BoundField DataField="Status" HeaderText="Trạng thái" HtmlEncode="true" />
+                    <asp:BoundField DataField="Count" HeaderText="Số lượng" HtmlEncode="true" />
+                </Columns>
+            </asp:GridView>
         </div>
         <div class="clinic-card clinic-stat-card">
             <h3 class="clinic-section-title">Lịch hẹn theo ngày</h3>
             <asp:Literal ID="litDateChart" runat="server" EnableViewState="false" />
-            <asp:GridView ID="gvByDate" runat="server" AutoGenerateColumns="true" GridLines="None" CssClass="table table-sm" />
+            <asp:GridView ID="gvByDate" runat="server" AutoGenerateColumns="false" GridLines="None" CssClass="table table-sm">
+                <Columns>
+                    <asp:BoundField DataField="Date" HeaderText="Ngày" DataFormatString="{0:dd/MM/yyyy}" HtmlEncode="true" />
+                    <asp:BoundField DataField="Count" HeaderText="Số lượng" HtmlEncode="true" />
+                </Columns>
+            </asp:GridView>
         </div>
         <div class="clinic-card clinic-stat-card">
             <h3 class="clinic-section-title">Bác sĩ theo khoa</h3>
             <asp:Literal ID="litDeptChart" runat="server" EnableViewState="false" />
-            <asp:GridView ID="gvDoctorsByDepartment" runat="server" AutoGenerateColumns="true" GridLines="None" CssClass="table table-sm" />
+            <asp:GridView ID="gvDoctorsByDepartment" runat="server" AutoGenerateColumns="false" GridLines="None" CssClass="table table-sm">
+                <Columns>
+                    <asp:BoundField DataField="Department" HeaderText="Khoa" HtmlEncode="true" />
+                    <asp:BoundField DataField="DoctorCount" HeaderText="Số bác sĩ" HtmlEncode="true" />
+                </Columns>
+            </asp:GridView>
         </div>
         <div class="clinic-card clinic-stat-card">
             <h3 class="clinic-section-title">Lượt chẩn đoán theo trạng thái</h3>
             <asp:Literal ID="litScanChart" runat="server" EnableViewState="false" />
-            <asp:GridView ID="gvScansByStatus" runat="server" AutoGenerateColumns="true" GridLines="None" CssClass="table table-sm" />
+            <asp:GridView ID="gvScansByStatus" runat="server" AutoGenerateColumns="false" GridLines="None" CssClass="table table-sm">
+                <Columns>
+                    <asp:BoundField DataField="Status" HeaderText="Trạng thái" HtmlEncode="true" />
+                    <asp:BoundField DataField="Count" HeaderText="Số lượng" HtmlEncode="true" />
+                </Columns>
+            </asp:GridView>
         </div>
     </div>
 </asp:Content>

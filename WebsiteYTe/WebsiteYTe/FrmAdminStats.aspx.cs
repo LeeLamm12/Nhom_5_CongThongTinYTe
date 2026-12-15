@@ -13,6 +13,9 @@ namespace WebsiteYTe
     {
         private ClinicDB _contextDB = new ClinicDB();
 
+        // Định dạng số kiểu Việt Nam (500.000) dùng chung cho ô chỉ số, biểu đồ và tooltip.
+        private static readonly CultureInfo Vi = new CultureInfo("vi-VN");
+
         // Chỉ quản trị viên được xem số liệu tổng hợp.
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -43,12 +46,25 @@ namespace WebsiteYTe
 
         protected void btnApply_Click(object sender, EventArgs e) { /* Page_Load đã nạp lại theo lựa chọn mới. */ }
 
+        // Đổi mã trạng thái lưu trong CSDL sang chữ tiếng Việt để hiển thị. Không đổi giá trị đang lưu.
+        private static string StatusText(string status)
+        {
+            if (status == AppointmentStatus.Pending) return "Chờ xác nhận";
+            if (status == AppointmentStatus.Confirmed) return "Đã xác nhận";
+            if (status == AppointmentStatus.Completed) return "Hoàn tất";
+            if (status == AppointmentStatus.Cancelled) return "Đã hủy";
+            if (status == ScanStatus.PendingReview) return "Chờ duyệt";
+            if (status == ScanStatus.Approved) return "Đã duyệt";
+            if (status == ScanStatus.Rejected) return "Đã bác bỏ";
+            return status;
+        }
+
         // Tạo bốn bảng tổng hợp và biểu đồ tương ứng, không kèm dữ liệu cá nhân.
         private void BindStats()
         {
             var appointmentCounts = _contextDB.Appointments.GroupBy(x => x.Status).Select(g => new { Status = g.Key, Count = g.Count() }).ToList();
             var statuses = new[] { AppointmentStatus.Pending, AppointmentStatus.Confirmed, AppointmentStatus.Completed, AppointmentStatus.Cancelled };
-            var byStatus = statuses.Select(s => new { Status = s, Count = appointmentCounts.Where(x => x.Status == s).Select(x => x.Count).FirstOrDefault() }).ToList();
+            var byStatus = statuses.Select(s => new { Status = StatusText(s), Count = appointmentCounts.Where(x => x.Status == s).Select(x => x.Count).FirstOrDefault() }).ToList();
             gvByStatus.DataSource = byStatus; gvByStatus.DataBind();
             litStatusChart.Text = BuildBars(byStatus.Select(x => new Bar { Label = x.Status, Value = x.Count }).ToList(), "");
 
@@ -62,7 +78,7 @@ namespace WebsiteYTe
 
             var scanCounts = _contextDB.DiagnosticScans.GroupBy(x => x.Status).Select(g => new { Status = g.Key, Count = g.Count() }).ToList();
             var scanStatuses = new[] { ScanStatus.PendingReview, ScanStatus.Approved, ScanStatus.Rejected };
-            var byScan = scanStatuses.Select(s => new { Status = s, Count = scanCounts.Where(x => x.Status == s).Select(x => x.Count).FirstOrDefault() }).ToList();
+            var byScan = scanStatuses.Select(s => new { Status = StatusText(s), Count = scanCounts.Where(x => x.Status == s).Select(x => x.Count).FirstOrDefault() }).ToList();
             gvScansByStatus.DataSource = byScan; gvScansByStatus.DataBind();
             litScanChart.Text = BuildBars(byScan.Select(x => new Bar { Label = x.Status, Value = x.Count }).ToList(), "");
         }
@@ -71,13 +87,14 @@ namespace WebsiteYTe
         private void BindRevenue()
         {
             List<PeriodRow> rows = GetPeriodRows();
-            gvRevenue.DataSource = rows; gvRevenue.DataBind();
+            // Bảng chỉ liệt kê kỳ có lịch hẹn; biểu đồ cột bên trên vẫn đủ các kỳ.
+            gvRevenue.DataSource = rows.Where(x => x.Total > 0).ToList(); gvRevenue.DataBind();
             int total = rows.Sum(x => x.Total), completed = rows.Sum(x => x.Completed);
             decimal revenue = rows.Sum(x => x.Revenue);
-            lblKpiTotal.Text = total.ToString("N0", CultureInfo.InvariantCulture);
-            lblKpiCompleted.Text = completed.ToString("N0", CultureInfo.InvariantCulture);
+            lblKpiTotal.Text = total.ToString("N0", Vi);
+            lblKpiCompleted.Text = completed.ToString("N0", Vi);
             lblKpiRate.Text = total == 0 ? "0%" : Math.Round(completed * 100.0 / total).ToString("0", CultureInfo.InvariantCulture) + "%";
-            lblKpiRevenue.Text = revenue.ToString("N0", CultureInfo.InvariantCulture);
+            lblKpiRevenue.Text = revenue.ToString("N0", Vi);
             string period = ddlPeriod.SelectedValue;
             lblRevenueTitle.Text = period == "year" ? "Doanh thu theo năm" : (period == "quarter" ? "Doanh thu theo quý, năm " : "Doanh thu theo tháng, năm ") + (period == "year" ? "" : ddlYear.SelectedValue);
             litRevenueChart.Text = BuildColumns(rows.Select(x => new Bar { Label = x.Label, Value = x.Revenue }).ToList(), "{0:N0} ₫", 220);
@@ -152,7 +169,7 @@ namespace WebsiteYTe
                 if (b.Value > 0 && width < 2) width = 2;
                 sb.Append("<div class='clinic-bar-row'><span class='clinic-bar-label'>").Append(HttpUtility.HtmlEncode(b.Label))
                   .Append("</span><span class='clinic-bar-track'><span class='clinic-bar-fill' style='width:").Append(width.ToString(CultureInfo.InvariantCulture))
-                  .Append("%'></span></span><span class='clinic-bar-value'>").Append(b.Value.ToString("N0", CultureInfo.InvariantCulture)).Append(unit).Append("</span></div>");
+                  .Append("%'></span></span><span class='clinic-bar-value'>").Append(b.Value.ToString("N0", Vi)).Append(unit).Append("</span></div>");
             }
             return sb.Append("</div>").ToString();
         }
@@ -167,7 +184,7 @@ namespace WebsiteYTe
             {
                 int height = (int)Math.Round(b.Value * 100 / max);
                 if (b.Value > 0 && height < 2) height = 2;
-                string tip = HttpUtility.HtmlAttributeEncode(b.Label + ": " + string.Format(CultureInfo.InvariantCulture, tooltipFormat, b.Value));
+                string tip = HttpUtility.HtmlAttributeEncode(b.Label + ": " + string.Format(Vi, tooltipFormat, b.Value));
                 sb.Append("<div class='clinic-col' title='").Append(tip).Append("'><span class='clinic-col-fill' style='height:").Append(height.ToString(CultureInfo.InvariantCulture))
                   .Append("%'></span><span class='clinic-col-label'>").Append(HttpUtility.HtmlEncode(b.Label)).Append("</span></div>");
             }
