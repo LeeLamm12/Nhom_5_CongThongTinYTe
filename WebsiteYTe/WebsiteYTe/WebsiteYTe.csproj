@@ -76,9 +76,19 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\images\bg_login.png" />
+    <Content Include="Content\images\gioi-thieu-doi-ngu.jpg" />
+    <Content Include="Content\images\gioi-thieu-hero.jpg" />
+    <Content Include="Content\images\lien-he-hero.jpg" />
     <Content Include="Default.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="FrmAccessDenied.aspx" />
+    <Content Include="Uploads\X-Ray1.png" />
+    <Content Include="Uploads\X-Ray2.png" />
+    <Content Include="Uploads\X-Ray3.png" />
+    <Content Include="Uploads\X-Ray4.png" />
+    <Content Include="Uploads\X-Ray5.png" />
+    <Content Include="Uploads\xray\29729992e6724c93800d0e6219edf994.png" />
     <Content Include="UserControls\UCStatusBadge.ascx" />
     <Content Include="FrmBookAppointment.aspx" />
     <Content Include="FrmDoctorAppointments.aspx" />
@@ -112,9 +122,6 @@
     <Content Include="Content\fonts\be-vietnam-pro-700-latin-ext.woff2" />
     <Content Include="Content\fonts\be-vietnam-pro-700-latin.woff2" />
     <Content Include="Content\fonts\be-vietnam-pro-700-vietnamese.woff2" />
-    <Content Include="Uploads\mau_xquang_1.png" />
-    <Content Include="Uploads\mau_xquang_2.png" />
-    <Content Include="Uploads\mau_xquang_3.png" />
     <Content Include="FrmTemplate.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
