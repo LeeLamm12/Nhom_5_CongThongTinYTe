@@ -1983,3 +1983,493 @@ textarea.form-control {
         background: #F1F5F9 !important;
         color: #6B7280 !important;
     }
+
+/* ===== Đợt 5: Đăng nhập độc lập (Login.aspx không dùng MasterPage) ===== */
+.clinic-login-page {
+    --login-navy: #0B2A6B;
+    min-height: 100vh;
+    margin: 0;
+    background: #EAF1FD url("images/bg_login.png") center / cover no-repeat;
+}
+
+    .clinic-login-page form {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+.clinic-login-top,
+.clinic-login-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 clamp(16px, 4vw, 56px);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.clinic-login-top {
+    height: 76px;
+    border-bottom: 1px solid var(--clinic-border);
+}
+
+.clinic-login-foot {
+    flex-wrap: wrap;
+    min-height: 56px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--clinic-border);
+    font-size: 13px;
+    color: var(--clinic-ink-soft);
+}
+
+.clinic-login-foot-links {
+    display: flex;
+    gap: 20px;
+}
+
+    .clinic-login-foot-links a {
+        color: var(--clinic-ink-soft);
+        text-decoration: none;
+    }
+
+        .clinic-login-foot-links a:hover {
+            color: var(--clinic-primary);
+        }
+
+.clinic-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--login-navy);
+}
+
+.clinic-login-sep {
+    width: 1px;
+    height: 32px;
+    background: var(--clinic-border);
+}
+
+.clinic-login-brand-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.clinic-login-brand-sub {
+    font-weight: 500;
+    color: var(--clinic-ink-soft);
+}
+
+.clinic-login-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--clinic-primary);
+    border-radius: var(--clinic-radius);
+    background: #fff;
+    color: var(--clinic-primary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .clinic-login-home:hover {
+        background: var(--clinic-primary-tint);
+    }
+
+.clinic-login-main {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 500px);
+    gap: 48px;
+    align-items: center;
+    padding: 40px clamp(16px, 6vw, 96px);
+}
+
+/* Cột giới thiệu bên trái */
+.clinic-login-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--clinic-primary-border);
+    color: var(--clinic-heading);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.clinic-login-hero h1 {
+    margin: 24px 0 16px;
+    font-size: clamp(36px, 4.6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--login-navy);
+}
+
+    .clinic-login-hero h1 span {
+        display: block;
+        color: var(--clinic-primary);
+    }
+
+.clinic-login-lead {
+    max-width: 460px;
+    margin: 0 0 28px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--clinic-ink-soft);
+    text-wrap: balance;
+}
+
+.clinic-login-points {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .clinic-login-points li {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 15px;
+        color: var(--clinic-ink);
+    }
+
+.clinic-login-ico {
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(219, 234, 254, 0.9);
+    color: var(--clinic-primary);
+}
+
+/* Thẻ đăng nhập bên phải */
+.clinic-login-card {
+    justify-self: end;
+    width: 100%;
+    padding: 36px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(30, 64, 175, 0.12), var(--clinic-shadow);
+}
+
+.clinic-login-card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+    .clinic-login-card-head svg {
+        flex: 0 0 auto;
+    }
+
+    .clinic-login-card-head h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--login-navy);
+    }
+
+    .clinic-login-card-head p {
+        margin: 2px 0 0;
+        font-size: 15px;
+        color: var(--clinic-muted);
+    }
+
+.clinic-login-field {
+    margin-bottom: 18px;
+}
+
+    .clinic-login-field .form-label {
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: var(--login-navy);
+    }
+
+.clinic-login-input {
+    position: relative;
+}
+
+    .clinic-login-input > svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--clinic-muted);
+        pointer-events: none;
+    }
+
+    .clinic-login-input .form-control {
+        height: 52px;
+        padding-left: 46px;
+        padding-right: 48px;
+        border-radius: var(--clinic-radius);
+    }
+
+.clinic-login-eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--clinic-radius);
+    background: transparent;
+    color: var(--clinic-muted);
+    cursor: pointer;
+}
+
+    .clinic-login-eye:hover {
+        color: var(--clinic-primary);
+    }
+
+    .clinic-login-eye .eye-off {
+        display: none;
+    }
+
+    .clinic-login-eye.is-shown .eye-on {
+        display: none;
+    }
+
+    .clinic-login-eye.is-shown .eye-off {
+        display: block;
+    }
+
+.clinic-login-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+    .clinic-login-check input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--clinic-primary);
+    }
+
+    .clinic-login-check label {
+        margin: 0;
+        color: var(--clinic-ink);
+    }
+
+.clinic-login-card .btn-primary {
+    width: 100%;
+    height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.clinic-login-msg {
+    min-height: 22px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.clinic-login-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 16px;
+    font-size: 14px;
+    color: var(--clinic-muted);
+}
+
+    .clinic-login-or::before,
+    .clinic-login-or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--clinic-border);
+    }
+
+.clinic-login-alt {
+    margin: 0;
+    text-align: center;
+    color: var(--clinic-ink);
+}
+
+    .clinic-login-alt a {
+        font-weight: 500;
+    }
+
+@media (max-width: 991.98px) {
+    .clinic-login-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 28px;
+    }
+
+    .clinic-login-card {
+        justify-self: center;
+        max-width: 500px;
+    }
+
+    .clinic-login-lead {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-login-brand-sub,
+    .clinic-login-sep,
+    .clinic-login-points {
+        display: none;
+    }
+
+    .clinic-login-card {
+        padding: 24px;
+    }
+
+    .clinic-login-card-head h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* ===== Đợt 5b: Khung chung (đồng bộ phong cách trang Đăng nhập) ===== */
+:root {
+    --clinic-navy: #0B2A6B;
+    --clinic-radius: 10px;
+    --clinic-bg: #F4F8FE;
+    --clinic-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(30, 64, 175, 0.06);
+}
+
+body {
+    background: radial-gradient(900px 380px at 100% 0, rgba(191, 219, 254, 0.55), transparent 70%), var(--clinic-bg);
+    background-repeat: no-repeat;
+}
+
+h1, .clinic-page-title {
+    font-size: 26px;
+    color: var(--clinic-navy);
+}
+
+.card, .clinic-card {
+    border-radius: 14px;
+}
+
+/* Sidebar */
+.clinic-brand {
+    min-height: 72px;
+}
+
+.clinic-brand-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--clinic-navy);
+}
+
+    .clinic-brand-text small {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--clinic-muted);
+    }
+
+.clinic-nav-label {
+    padding: 16px 12px 4px;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.clinic-nav-link {
+    min-height: 42px;
+}
+
+    .clinic-nav-link:hover {
+        background-color: var(--clinic-primary-tint);
+    }
+
+    .clinic-nav-link:focus-visible {
+        outline: 2px solid var(--clinic-primary);
+        outline-offset: -2px;
+    }
+
+    .clinic-nav-link.is-active {
+        background-color: var(--clinic-primary-border);
+        color: var(--clinic-heading);
+    }
+
+/* Topbar và footer: nền trắng mờ như header trang Đăng nhập */
+.clinic-topbar {
+    height: 72px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.clinic-topbar-title {
+    font-size: 17px;
+    color: var(--clinic-navy);
+}
+
+.clinic-user-link {
+    background-color: #fff;
+}
+
+.clinic-footer {
+    background-color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+}
+
+/* Badge trong bảng: chữ xám đạt tương phản 4.5:1 (trước là #6B7280, chỉ ~4.4:1) */
+.clinic-table-wrap .badge.bg-secondary {
+    color: #475569 !important;
+}
+
+
+/* ===== Đợt 5c: Trang chủ (sửa theo Impeccable) ===== */
+.clinic-hero {
+    border-radius: 14px;
+}
+
+    /* Tránh chữ "tuyến." đứng lẻ ở dòng cuối */
+    .clinic-hero p {
+        text-wrap: balance;
+    }
+
+/* Thẻ tính năng: biểu tượng nằm cạnh tiêu đề thay vì xếp trên */
+.clinic-feature {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: center;
+}
+
+.clinic-feature-icon {
+    margin-bottom: 0;
+}
+
+.clinic-feature h2 {
+    margin: 0;
+}
+
+.clinic-feature p {
+    grid-column: 1 / -1;
+}

@@ -1,40 +1,103 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="WebsiteYTe.Login" %>
-<asp:Content ContentPlaceHolderID="MainContent" runat="server">
-<div class="clinic-auth-card">
-    <aside class="clinic-auth-aside">
-        <div class="clinic-auth-brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            Phòng khám Y tế
-        </div>
-        <h2>Chào mừng quay lại</h2>
-        <p>Đăng nhập để quản lý lịch khám và hồ sơ của bạn.</p>
-        <ul class="clinic-auth-points">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Đặt lịch với bác sĩ và dịch vụ phù hợp</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Theo dõi trạng thái lịch khám</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Phân quyền theo vai trò: bệnh nhân, bác sĩ, quản trị</li>
-        </ul>
-    </aside>
-    <div class="clinic-auth-form">
-        <h1 class="clinic-auth-title">Đăng nhập</h1>
-        <p class="clinic-auth-sub">Nhập email và mật khẩu để tiếp tục.</p>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="WebsiteYTe.Login" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập - Phòng khám Y tế</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/site.css?v=5" rel="stylesheet" runat="server" />
+</head>
+<body class="clinic-login-page">
+<%-- Trang độc lập, không dùng MPMain.Master. ID control giữ nguyên cho Login.aspx.cs. --%>
+<form id="form1" runat="server" defaultbutton="btnLogin">
 
-        <div class="clinic-field">
-            <asp:Label runat="server" AssociatedControlID="txtEmail" Text="Email" CssClass="form-label" />
-            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="ten@email.com" autocomplete="username" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="txtEmail" ErrorMessage="Nhập email" CssClass="text-danger" Display="Dynamic" />
+    <header class="clinic-login-top">
+        <div class="clinic-login-brand">
+            <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path fill="#2563EB" d="M12 2h8a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h6V4a2 2 0 0 1 2-2z"/><path d="M5 16h6l2-3.5 3 7 2-3.5h9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="clinic-login-brand-name">Cổng thông tin y tế</span>
+            <i class="clinic-login-sep"></i>
+            <span class="clinic-login-brand-sub">Chẩn đoán hình ảnh AI</span>
         </div>
-        <div class="clinic-field">
-            <asp:Label runat="server" AssociatedControlID="txtMK" Text="Mật khẩu" CssClass="form-label" />
-            <asp:TextBox ID="txtMK" runat="server" TextMode="Password" CssClass="form-control" placeholder="Nhập mật khẩu" autocomplete="current-password" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="txtMK" ErrorMessage="Nhập mật khẩu" CssClass="text-danger" Display="Dynamic" />
-        </div>
-        <asp:CheckBox ID="chkRemember" runat="server" Text="Ghi nhớ email" CssClass="clinic-check" />
+        <a class="clinic-login-home" href="Default.aspx">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            Quay về trang chủ
+        </a>
+    </header>
 
-        <div class="clinic-auth-actions">
+    <main class="clinic-login-main">
+        <section class="clinic-login-hero">
+            <span class="clinic-login-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Phòng khám Y tế
+            </span>
+            <h1>Chào mừng <span>quay lại</span></h1>
+            <p class="clinic-login-lead">Đăng nhập để quản lý lịch khám, theo dõi hồ sơ bệnh án và xem kết quả chẩn đoán từ bác sĩ của bạn.</p>
+            <ul class="clinic-login-points">
+                <li><i class="clinic-login-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Đặt lịch với bác sĩ và dịch vụ phù hợp</li>
+                <li><i class="clinic-login-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Theo dõi trạng thái lịch khám</li>
+                <li><i class="clinic-login-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>Phân quyền theo vai trò: bệnh nhân, bác sĩ, quản trị</li>
+            </ul>
+        </section>
+
+        <section class="clinic-login-card">
+            <div class="clinic-login-card-head">
+                <svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true"><path fill="#2563EB" d="M12 2h8a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h6V4a2 2 0 0 1 2-2z"/><path d="M5 16h6l2-3.5 3 7 2-3.5h9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div>
+                    <h2>Đăng nhập</h2>
+                    <p>Nhập email và mật khẩu để tiếp tục.</p>
+                </div>
+            </div>
+
+            <div class="clinic-login-field">
+                <asp:Label runat="server" AssociatedControlID="txtEmail" Text="Email" CssClass="form-label" />
+                <div class="clinic-login-input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Nhập địa chỉ email" autocomplete="username" />
+                </div>
+                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtEmail" ErrorMessage="Nhập email" CssClass="text-danger" Display="Dynamic" />
+            </div>
+
+            <div class="clinic-login-field">
+                <asp:Label runat="server" AssociatedControlID="txtMK" Text="Mật khẩu" CssClass="form-label" />
+                <div class="clinic-login-input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <asp:TextBox ID="txtMK" runat="server" TextMode="Password" CssClass="form-control" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+                    <button type="button" class="clinic-login-eye" onclick="clinicTogglePassword(this)" aria-label="Hiện mật khẩu">
+                        <svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                    </button>
+                </div>
+                <asp:RequiredFieldValidator runat="server" ControlToValidate="txtMK" ErrorMessage="Nhập mật khẩu" CssClass="text-danger" Display="Dynamic" />
+            </div>
+
+            <asp:CheckBox ID="chkRemember" runat="server" Text="Ghi nhớ email" CssClass="clinic-login-check" />
+
             <asp:Button ID="btnLogin" runat="server" Text="Đăng nhập" CssClass="btn btn-primary" OnClick="btnLogin_Click" />
-            <span class="clinic-auth-alt">Chưa có tài khoản? <a href="Register.aspx">Đăng ký</a></span>
-        </div>
-        <div class="clinic-auth-message"><asp:Label ID="lblMsg" runat="server" CssClass="text-danger" /></div>
-    </div>
-</div>
-</asp:Content>
+            <div class="clinic-login-msg"><asp:Label ID="lblMsg" runat="server" CssClass="text-danger" /></div>
+
+            <div class="clinic-login-or"><span>Hoặc</span></div>
+            <p class="clinic-login-alt">Chưa có tài khoản? <a href="Register.aspx">Đăng ký ngay</a></p>
+        </section>
+    </main>
+
+    <footer class="clinic-login-foot">
+        <span>© 2026 Cổng thông tin y tế &amp; Hỗ trợ chẩn đoán hình ảnh AI. Tất cả quyền được bảo lưu.</span>
+        <nav class="clinic-login-foot-links">
+            <a href="Default.aspx">Trang chủ</a>
+            <a href="Register.aspx">Đăng ký</a>
+        </nav>
+    </footer>
+</form>
+<script>
+    // Chỉ đổi kiểu hiển thị ô mật khẩu ở trình duyệt, không gửi giá trị đi đâu.
+    function clinicTogglePassword(btn) {
+        var box = document.getElementById('<%= txtMK.ClientID %>');
+        var show = box.type === 'password';
+        box.type = show ? 'text' : 'password';
+        btn.classList.toggle('is-shown', show);
+        btn.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    }
+</script>
+</body>
+</html>
