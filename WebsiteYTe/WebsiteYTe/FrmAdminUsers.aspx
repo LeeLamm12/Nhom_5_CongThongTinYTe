@@ -33,12 +33,12 @@
                         <span class='clinic-state-pill <%# Convert.ToBoolean(Eval("IsLocked")) ? "is-locked" : "is-active" %>'><%#: Convert.ToBoolean(Eval("IsLocked")) ? "Đã khóa" : "Hoạt động" %></span>
                     </ItemTemplate>
                 </asp:TemplateField>
-                <asp:TemplateField HeaderText="Thao tác">
+                <asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="clinic-col-actions" HeaderStyle-CssClass="clinic-col-actions">
                     <ItemTemplate>
                         <div class="clinic-actions">
-                            <asp:LinkButton ID="btnEditDoctor" runat="server" Text="Sửa bác sĩ" CommandName="EditDoctor" CommandArgument='<%# Eval("UserId") %>' CssClass="btn btn-sm btn-outline-primary" Visible='<%# Convert.ToBoolean(Eval("IsDoctor")) %>' CausesValidation="false" />
-                            <asp:LinkButton ID="btnToggleLock" runat="server" Text='<%# Convert.ToBoolean(Eval("IsLocked")) ? "Mở khóa" : "Khóa" %>' CommandName="ToggleLock" CommandArgument='<%# Eval("UserId") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                            <asp:LinkButton ID="btnDeleteUser" runat="server" Text="Xóa" CommandName="DeleteUser" CommandArgument='<%# Eval("UserId") %>' CssClass="btn btn-sm btn-outline-danger" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa người dùng này?');" />
+                            <asp:LinkButton ID="btnEditDoctor" runat="server" CommandName="EditDoctor" CommandArgument='<%# Eval("UserId") %>' CssClass="ic-btn ic-btn-edit" ToolTip="Sửa thông tin bác sĩ" Visible='<%# Convert.ToBoolean(Eval("IsDoctor")) %>' CausesValidation="false"><span class="ic ic-pencil" aria-hidden="true"></span><span class="visually-hidden">Sửa thông tin bác sĩ</span></asp:LinkButton>
+                            <asp:LinkButton ID="btnToggleLock" runat="server" CommandName="ToggleLock" CommandArgument='<%# Eval("UserId") %>' CssClass='<%# Convert.ToBoolean(Eval("IsLocked")) ? "ic-btn ic-btn-unlock" : "ic-btn ic-btn-lock" %>' ToolTip='<%# Convert.ToBoolean(Eval("IsLocked")) ? "Mở khóa tài khoản" : "Khóa tài khoản" %>' CausesValidation="false"><span class='ic <%# Convert.ToBoolean(Eval("IsLocked")) ? "ic-unlock" : "ic-lock" %>' aria-hidden="true"></span><span class="visually-hidden"><%# Convert.ToBoolean(Eval("IsLocked")) ? "Mở khóa tài khoản" : "Khóa tài khoản" %></span></asp:LinkButton>
+                            <asp:LinkButton ID="btnDeleteUser" runat="server" CommandName="DeleteUser" CommandArgument='<%# Eval("UserId") %>' CssClass="ic-btn ic-btn-delete" ToolTip="Xóa người dùng" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa người dùng này?');"><span class="ic ic-trash-2" aria-hidden="true"></span><span class="visually-hidden">Xóa người dùng</span></asp:LinkButton>
                         </div>
                     </ItemTemplate>
                 </asp:TemplateField>

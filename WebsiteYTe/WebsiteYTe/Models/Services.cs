@@ -28,6 +28,9 @@ namespace WebsiteYTe.Models
 
         public bool IsActive { get; set; }
 
+        [StringLength(50)]
+        public string Category { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Appointments> Appointments { get; set; }
     }

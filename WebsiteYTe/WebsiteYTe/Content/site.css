@@ -2648,3 +2648,1464 @@ h1, .clinic-page-title {
     border-radius: 0;
     box-shadow: none;
 }
+/* ===== Đợt 6: Bộ biểu tượng, nút icon, hộp thoại hủy, thông báo lỗi, bảng, trang Giới thiệu và Liên hệ ===== */
+
+/* ---- 6.1 Biểu tượng dạng outline (mask, lấy màu từ currentColor). Dùng: <span class="ic ic-check"></span> ---- */
+:root {
+    --ic-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    --ic-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+    --ic-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    --ic-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18'/%3E%3Cpath d='M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1'/%3E%3Cpath d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/%3E%3C/svg%3E");
+    --ic-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");
+    --ic-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6M14 11v6'/%3E%3C/svg%3E");
+    --ic-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+    --ic-unlock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
+    --ic-clipboard-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
+    --ic-calendar-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4'/%3E%3C/svg%3E");
+    --ic-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+    --ic-stethoscope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2M5 2v2'/%3E%3Cpath d='M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'/%3E%3Cpath d='M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/svg%3E");
+    --ic-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E");
+    --ic-heart-pulse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/%3E%3Cpath d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/%3E%3C/svg%3E");
+    --ic-shield-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+    --ic-cpu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E");
+    --ic-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+    --ic-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    --ic-map-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+    --ic-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+    --ic-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+    --ic-building: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l7-4 7 4v14'/%3E%3Cpath d='M10 21v-4h4v4'/%3E%3Cpath d='M12 9v4M10 11h4'/%3E%3C/svg%3E");
+    --ic-headset: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14v-2a9 9 0 0 1 18 0v2'/%3E%3Cpath d='M21 17a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 17a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z'/%3E%3Cpath d='M21 19a3 3 0 0 1-3 3h-4'/%3E%3C/svg%3E");
+    --ic-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+    --ic-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    --ic-ecg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 12h30l6-9 8 18 6-12 4 3h42'/%3E%3C/svg%3E");
+}
+
+.ic {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.2em;
+    background-color: currentColor;
+    -webkit-mask: var(--ic) center / contain no-repeat;
+    mask: var(--ic) center / contain no-repeat;
+}
+
+.ic-check {
+    --ic: var(--ic-check);
+}
+
+.ic-x {
+    --ic: var(--ic-x);
+}
+
+.ic-eye {
+    --ic: var(--ic-eye);
+}
+
+.ic-eye-off {
+    --ic: var(--ic-eye-off);
+}
+
+.ic-pencil {
+    --ic: var(--ic-pencil);
+}
+
+.ic-trash {
+    --ic: var(--ic-trash);
+}
+
+.ic-lock {
+    --ic: var(--ic-lock);
+}
+
+.ic-unlock {
+    --ic: var(--ic-unlock);
+}
+
+.ic-clipboard-check {
+    --ic: var(--ic-clipboard-check);
+}
+
+.ic-calendar-plus {
+    --ic: var(--ic-calendar-plus);
+}
+
+.ic-calendar {
+    --ic: var(--ic-calendar);
+}
+
+.ic-stethoscope {
+    --ic: var(--ic-stethoscope);
+}
+
+.ic-heart {
+    --ic: var(--ic-heart);
+}
+
+.ic-heart-pulse {
+    --ic: var(--ic-heart-pulse);
+}
+
+.ic-shield-check {
+    --ic: var(--ic-shield-check);
+}
+
+.ic-cpu {
+    --ic: var(--ic-cpu);
+}
+
+.ic-search {
+    --ic: var(--ic-search);
+}
+
+.ic-arrow-right {
+    --ic: var(--ic-arrow-right);
+}
+
+.ic-map-pin {
+    --ic: var(--ic-map-pin);
+}
+
+.ic-phone {
+    --ic: var(--ic-phone);
+}
+
+.ic-clock {
+    --ic: var(--ic-clock);
+}
+
+.ic-building {
+    --ic: var(--ic-building);
+}
+
+.ic-headset {
+    --ic: var(--ic-headset);
+}
+
+.ic-alert {
+    --ic: var(--ic-alert);
+}
+
+.ic-plus {
+    --ic: var(--ic-plus);
+}
+
+.ic-ecg {
+    --ic: var(--ic-ecg);
+}
+
+/* Biểu tượng nằm trong nền tròn xanh nhạt */
+.ic-circle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--cs, 44px);
+    height: var(--cs, 44px);
+    border-radius: 50%;
+    background-color: #DBEAFE;
+    color: var(--clinic-primary);
+}
+
+    .ic-circle .ic {
+        width: 52%;
+        height: 52%;
+        vertical-align: 0;
+    }
+
+/* ---- 6.2 Nút chỉ có biểu tượng (cột Thao tác) ---- */
+.ic-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: var(--ib-bg, #EFF6FF);
+    color: var(--ib-fg, #1D4ED8);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+    .ic-btn .ic {
+        width: 20px;
+        height: 20px;
+        vertical-align: 0;
+    }
+
+    .ic-btn:hover {
+        background-color: var(--ib-bg-h, #DBEAFE);
+        color: var(--ib-fg, #1D4ED8);
+    }
+
+    .ic-btn:active {
+        transform: scale(0.96);
+    }
+
+.ic-btn-primary {
+    --ib-bg: #2563EB;
+    --ib-bg-h: #1D4ED8;
+    --ib-fg: #FFFFFF;
+}
+
+.ic-btn-success {
+    --ib-bg: #ECFDF5;
+    --ib-bg-h: #D1FAE5;
+    --ib-fg: #047857;
+}
+
+.ic-btn-danger {
+    --ib-bg: #FEF2F2;
+    --ib-bg-h: #FEE2E2;
+    --ib-fg: #B91C1C;
+}
+
+.ic-btn-ghost {
+    --ib-bg: transparent;
+    --ib-bg-h: #F1F5F9;
+    --ib-fg: #475569;
+}
+
+/* Các icon trong cột Thao tác luôn nằm trên một hàng */
+.clinic-actions {
+    flex-wrap: nowrap;
+}
+
+/* ---- 6.3 Nút bị khóa: màu xám xanh tối, chưa cho bấm ---- */
+.btn-primary:disabled,
+.btn-danger:disabled {
+    background-color: #94A3B8;
+    border-color: #94A3B8;
+    color: #FFFFFF;
+    opacity: 1;
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+/* ---- 6.4 Thông báo lỗi nổi bật (Đăng nhập, Đăng ký) ---- */
+.clinic-alert-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #FECACA;
+    border-radius: 12px;
+    background-color: #FEF2F2;
+    color: #991B1B;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+    .clinic-alert-error:empty {
+        display: none;
+    }
+
+    .clinic-alert-error::before {
+        content: "";
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        margin-top: 1px;
+        background-color: #DC2626;
+        -webkit-mask: var(--ic-alert) center / contain no-repeat;
+        mask: var(--ic-alert) center / contain no-repeat;
+    }
+
+/* ---- 6.5 Hộp thoại nhỏ (nhập lý do hủy lịch) ---- */
+.clinic-dialog {
+    width: min(480px, calc(100vw - 32px));
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    color: var(--clinic-ink);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+    .clinic-dialog::backdrop {
+        background-color: rgba(15, 23, 42, 0.45);
+    }
+
+.clinic-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 8px 24px;
+}
+
+    .clinic-dialog-head h2 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--clinic-navy);
+    }
+
+.clinic-dialog-body {
+    padding: 4px 24px 8px;
+}
+
+.clinic-dialog-info {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    margin: 0 0 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--clinic-border);
+    font-size: 14px;
+}
+
+    .clinic-dialog-info dt {
+        font-weight: 500;
+        color: var(--clinic-muted);
+    }
+
+    .clinic-dialog-info dd {
+        margin: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+.clinic-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 24px 20px;
+}
+
+/* ---- 6.6 Ô dữ liệu trong bảng ---- */
+.clinic-dt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+
+    .clinic-dt strong {
+        font-weight: 600;
+        color: var(--clinic-ink);
+    }
+
+    .clinic-dt span {
+        font-size: 13px;
+        color: var(--clinic-muted);
+    }
+
+.clinic-name {
+    font-weight: 600;
+}
+
+/* Lý do dài: tối đa 2 dòng, đủ nội dung trong tooltip (thuộc tính title) */
+.clinic-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* Bảng Lịch khám bác sĩ: chia cột cố định, không cuộn ngang ở 1366px */
+.clinic-appt {
+    table-layout: fixed;
+    min-width: 980px;
+}
+
+    .clinic-appt th,
+    .clinic-appt td {
+        padding: 12px 12px;
+    }
+
+        .clinic-appt th:nth-child(1) {
+            width: 12%;
+        }
+
+        .clinic-appt th:nth-child(2) {
+            width: 14%;
+        }
+
+        .clinic-appt th:nth-child(3) {
+            width: 14%;
+        }
+
+        .clinic-appt th:nth-child(4) {
+            width: 13%;
+        }
+
+        .clinic-appt th:nth-child(5) {
+            width: 17%;
+        }
+
+        .clinic-appt th:nth-child(6) {
+            width: 14%;
+        }
+
+        .clinic-appt th:nth-child(7) {
+            width: 16%;
+        }
+
+/* Bảng Lịch hẹn của tôi */
+.clinic-appt-my {
+    table-layout: fixed;
+    min-width: 900px;
+}
+
+    .clinic-appt-my th,
+    .clinic-appt-my td {
+        padding: 12px 12px;
+    }
+
+        .clinic-appt-my th:nth-child(1) {
+            width: 14%;
+        }
+
+        .clinic-appt-my th:nth-child(2) {
+            width: 17%;
+        }
+
+        .clinic-appt-my th:nth-child(3) {
+            width: 14%;
+        }
+
+        .clinic-appt-my th:nth-child(4) {
+            width: 16%;
+        }
+
+        .clinic-appt-my th:nth-child(5) {
+            width: 13%;
+        }
+
+        .clinic-appt-my th:nth-child(6) {
+            width: 14%;
+        }
+
+        .clinic-appt-my th:nth-child(7) {
+            width: 12%;
+        }
+
+        .clinic-appt-my td:nth-child(2) {
+            font-weight: 600;
+        }
+
+/* ---- 6.7 Thành phần dùng chung của trang Giới thiệu và Liên hệ ---- */
+.pg-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid var(--clinic-primary-border);
+    border-radius: 18px;
+    background: linear-gradient(100deg, #DCEBFF 0%, #EAF3FF 48%, #F7FAFF 100%);
+}
+
+.pg-hero-text {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    padding: 36px 40px;
+}
+
+.pg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 5px 16px 5px 6px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    box-shadow: var(--clinic-shadow);
+    color: var(--clinic-navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pg-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--clinic-navy);
+}
+
+    .pg-hero h1 span {
+        color: var(--clinic-primary);
+    }
+
+.pg-hero p {
+    max-width: 470px;
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--clinic-ink-soft);
+    text-wrap: balance;
+}
+
+.pg-hero-media {
+    position: relative;
+    min-height: 250px;
+}
+
+    .pg-hero-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%);
+        mask-image: linear-gradient(to right, transparent 0, #000 30%);
+    }
+
+    .pg-hero-media::before,
+    .pg-hero-media::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        background-color: rgba(37, 99, 235, 0.22);
+        -webkit-mask: var(--ic-plus) center / contain no-repeat;
+        mask: var(--ic-plus) center / contain no-repeat;
+    }
+
+    .pg-hero-media::before {
+        left: 7%;
+        top: 12%;
+        width: 40px;
+        height: 40px;
+    }
+
+    .pg-hero-media::after {
+        left: 3%;
+        bottom: 14%;
+        width: 26px;
+        height: 26px;
+    }
+
+.pg-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--clinic-navy);
+}
+
+    .pg-title::before {
+        content: "";
+        width: 4px;
+        height: 22px;
+        border-radius: 2px;
+        background-color: var(--clinic-primary);
+    }
+
+.pg-title-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--clinic-primary-border);
+}
+
+.pg-title-deco {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 24px;
+    background-color: #93C5FD;
+    -webkit-mask: var(--ic-ecg) center / contain no-repeat;
+    mask: var(--ic-ecg) center / contain no-repeat;
+}
+
+.pg-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--clinic-primary);
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: var(--clinic-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+    .pg-pill-link:hover {
+        background-color: var(--clinic-primary-tint);
+        color: var(--clinic-primary-hover);
+    }
+
+    .pg-pill-link .ic {
+        width: 16px;
+        height: 16px;
+        vertical-align: -0.15em;
+    }
+
+.pg-tile {
+    background-color: #FFFFFF;
+    border: 1px solid var(--clinic-border);
+    border-radius: 14px;
+    box-shadow: var(--clinic-shadow);
+}
+
+.pg-banner {
+    position: relative;
+    overflow: hidden;
+    margin-top: 24px;
+    border: 1px solid var(--clinic-primary-border);
+    border-radius: 16px;
+    background: linear-gradient(100deg, #DCEBFF 0%, #EAF3FF 60%, #F4F9FF 100%);
+}
+
+    .pg-banner h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        line-height: 1.25;
+        color: var(--clinic-navy);
+    }
+
+    .pg-banner p {
+        margin: 0;
+        color: var(--clinic-ink-soft);
+        font-size: 15px;
+    }
+
+/* ---- 6.8 Trang Giới thiệu ---- */
+.gt-quick-grid,
+.gt-values {
+    display: grid;
+    gap: 16px;
+}
+
+.gt-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+}
+
+.gt-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gt-quick,
+.gt-value {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .gt-quick:hover,
+    .gt-value:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12);
+        color: inherit;
+    }
+
+.gt-quick-body,
+.gt-value-body {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+    .gt-quick-body h2,
+    .gt-value-body h3 {
+        margin: 0 0 2px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--clinic-navy);
+        letter-spacing: -0.01em;
+    }
+
+    .gt-quick-body p,
+    .gt-value-body p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--clinic-muted);
+    }
+
+.gt-quick .ic-circle {
+    --cs: 56px;
+}
+
+.gt-quick-go {
+    --cs: 34px;
+    background-color: #EFF6FF;
+}
+
+.gt-value .ic-circle {
+    --cs: 60px;
+}
+
+.gt-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 20px 12px;
+    list-style: none;
+}
+
+.gt-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 36px 0 12px;
+}
+
+    .gt-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        transform: translateY(-50%);
+        background-color: #93C5FD;
+        -webkit-mask: var(--ic-arrow-right) center / contain no-repeat;
+        mask: var(--ic-arrow-right) center / contain no-repeat;
+    }
+
+    .gt-step .ic-circle {
+        --cs: 56px;
+    }
+
+    .gt-step strong {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--clinic-ink);
+    }
+
+.gt-team {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.gt-team-text {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    padding: 28px 36px;
+}
+
+    .gt-team-text::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -40px;
+        top: 50%;
+        width: 150px;
+        height: 150px;
+        transform: translateY(-50%);
+        background-color: rgba(147, 197, 253, 0.35);
+        -webkit-mask: var(--ic-heart-pulse) center / contain no-repeat;
+        mask: var(--ic-heart-pulse) center / contain no-repeat;
+    }
+
+    .gt-team-text .btn {
+        margin-top: 18px;
+    }
+
+.gt-team-media {
+    position: relative;
+    min-height: 190px;
+}
+
+    .gt-team-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+        mask-image: linear-gradient(to right, transparent 0, #000 22%);
+    }
+
+/* ---- 6.9 Trang Liên hệ ---- */
+.lh-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.lh-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .lh-info:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12);
+    }
+
+    .lh-info .ic-circle {
+        --cs: 56px;
+    }
+
+    .lh-info h2 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--clinic-navy);
+    }
+
+    .lh-info p,
+    .lh-info address {
+        margin: 0;
+        font-size: 14px;
+        font-style: normal;
+        line-height: 1.5;
+        color: var(--clinic-ink-soft);
+    }
+
+    .lh-info a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .lh-info a .ic {
+            width: 16px;
+            height: 16px;
+        }
+
+.lh-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+}
+
+.lh-panel {
+    padding: 22px 24px;
+}
+
+    .lh-panel .pg-title {
+        margin-top: 0;
+    }
+
+.lh-map {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 12px;
+    background-color: #EAF1FD;
+}
+
+.lh-map-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.lh-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lh-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+    .lh-row .ic-circle {
+        --cs: 48px;
+    }
+
+    .lh-row strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--clinic-navy);
+    }
+
+    .lh-row span {
+        display: block;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--clinic-ink-soft);
+    }
+
+.lh-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background-color: #EAF3FF;
+}
+
+    .lh-help .ic {
+        width: 34px;
+        height: 34px;
+        color: var(--clinic-primary);
+    }
+
+    .lh-help strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 16px;
+        color: var(--clinic-navy);
+    }
+
+    .lh-help span {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--clinic-ink-soft);
+    }
+
+.lh-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 28px;
+}
+
+    .lh-banner > .ic {
+        width: 64px;
+        height: 64px;
+        color: var(--clinic-primary);
+    }
+
+.lh-banner-img {
+    display: block;
+    height: 92px;
+    width: auto;
+    mix-blend-mode: multiply;
+}
+
+/* ---- 6.10 Màn hình hẹp ---- */
+@media (max-width: 1199.98px) {
+    .gt-values,
+    .lh-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .gt-step:nth-child(2)::after {
+        display: none;
+    }
+
+    .lh-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .pg-hero,
+    .gt-team,
+    .gt-quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pg-hero-text {
+        padding: 28px 24px 8px;
+    }
+
+    .pg-hero-media,
+    .gt-team-media {
+        min-height: 200px;
+    }
+
+    .lh-banner {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+        .lh-banner .btn,
+        .lh-banner-img {
+            grid-column: 1 / -1;
+        }
+
+    .lh-banner-img {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .gt-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-step::after {
+        display: none;
+    }
+
+    .pg-title {
+        flex-wrap: wrap;
+    }
+
+    .pg-title-deco {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gt-quick,
+    .gt-value,
+    .lh-info,
+    .ic-btn {
+        transition: none;
+    }
+
+        .gt-quick:hover,
+        .gt-value:hover,
+        .lh-info:hover {
+            transform: none;
+        }
+}
+/* ===== Đợt 7: Trang Dịch vụ chia theo loại (nối vào cuối site.css, sau phần Đợt 6) ===== */
+.sv-toolbar [hidden],
+.sv-group[hidden],
+.sv-item[hidden],
+#svNone[hidden] {
+    display: none !important;
+}
+
+.sv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(30, 64, 175, 0.06);
+}
+
+.sv-search {
+    position: relative;
+    flex: 0 1 300px;
+    min-width: 220px;
+}
+
+    .sv-search .ic {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        transform: translateY(-50%);
+        color: #64748B;
+        pointer-events: none;
+    }
+
+    .sv-search .form-control {
+        padding-left: 38px;
+    }
+
+.sv-chips {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #CFE0FB;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: var(--clinic-navy, #0F2A5C);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+    .sv-chip em {
+        min-width: 22px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background-color: #EAF3FF;
+        color: var(--clinic-primary, #2563EB);
+        font-size: 12px;
+        font-style: normal;
+        text-align: center;
+    }
+
+    .sv-chip:hover {
+        background-color: #EAF3FF;
+    }
+
+    .sv-chip.is-active {
+        border-color: var(--clinic-primary, #2563EB);
+        background-color: var(--clinic-primary, #2563EB);
+        color: #FFFFFF;
+    }
+
+        .sv-chip.is-active em {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+        }
+
+.sv-group {
+    margin: 0 0 26px;
+}
+
+.sv-group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--clinic-navy, #0F2A5C);
+}
+
+    .sv-group-title small {
+        margin-left: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #64748B;
+    }
+
+.sv-item h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--clinic-navy, #0F2A5C);
+}
+/* ===== Đợt 8: Đồng bộ bộ Action Icon (Lucide outline, stroke 2, icon 20px, nút 40x40, bo 10px) + sửa icon trang Liên hệ ===== */
+/* Nối vào CUỐI site.css, sau Đợt 6 và Đợt 7. */
+
+:root {
+    --ic-check-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 7 17l-5-5'/%3E%3Cpath d='m22 10-7.5 7.5L13 16'/%3E%3C/svg%3E");
+    --ic-calendar-days: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M8 14h.01'/%3E%3Cpath d='M12 14h.01'/%3E%3Cpath d='M16 14h.01'/%3E%3Cpath d='M8 18h.01'/%3E%3Cpath d='M12 18h.01'/%3E%3Cpath d='M16 18h.01'/%3E%3C/svg%3E");
+}
+
+.ic-check-check {
+    --ic: var(--ic-check-check);
+}
+
+.ic-calendar-days {
+    --ic: var(--ic-calendar-days);
+}
+
+.ic-trash-2 {
+    --ic: var(--ic-trash);
+}
+
+/* Nút mặc định = Xem chi tiết (eye): nền xanh nhạt, icon xanh */
+.ic-btn {
+    --ib-bg: #EAF3FF;
+    --ib-bg-h: #D6E8FF;
+    --ib-fg: #2563EB;
+}
+
+/* Các biến thể theo chức năng. Dùng: class="ic-btn ic-btn-edit" ... */
+.ic-btn-primary,
+.ic-btn-edit,
+.ic-btn-view {
+    --ib-bg: #EAF3FF;
+    --ib-bg-h: #D6E8FF;
+    --ib-fg: #2563EB;
+}
+
+.ic-btn-confirm,
+.ic-btn-success,
+.ic-btn-unlock,
+.ic-btn-show {
+    --ib-bg: #E8F5EE;
+    --ib-bg-h: #D3ECDD;
+    --ib-fg: #16834A;
+}
+
+.ic-btn-danger,
+.ic-btn-delete {
+    --ib-bg: #FEF0F0;
+    --ib-bg-h: #FCDADA;
+    --ib-fg: #DC2626;
+}
+
+.ic-btn-lock {
+    --ib-bg: #FFF5E8;
+    --ib-bg-h: #FFE8CC;
+    --ib-fg: #D97706;
+}
+
+.ic-btn-hide {
+    --ib-bg: #F0F3F8;
+    --ib-bg-h: #E2E8F0;
+    --ib-fg: #52647A;
+}
+
+.ic-btn-ghost {
+    --ib-bg: transparent;
+    --ib-bg-h: #F1F5F9;
+    --ib-fg: #475569;
+}
+
+/* Cột thao tác: cùng một hàng, cách nhau 8px */
+.clinic-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+/* ---- Trang Liên hệ: icon phải nằm giữa vòng tròn ----
+   (các luật .lh-row span / .lh-help span trước đó biến vòng tròn và icon thành display:block) */
+.lh-row .ic-circle,
+.lh-help .ic-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: inherit;
+    line-height: 0;
+}
+
+    .lh-row .ic-circle .ic,
+    .lh-help .ic-circle .ic {
+        display: inline-block;
+        width: 52%;
+        height: 52%;
+        font-size: inherit;
+        color: var(--clinic-primary);
+    }
+
+.lh-help .ic-circle {
+    --cs: 52px;
+    background-color: #FFFFFF;
+}
+
+.lh-banner > .ic-circle {
+    --cs: 72px;
+    background-color: #FFFFFF;
+}
+
+.lh-banner-img {
+    mix-blend-mode: normal;
+    object-fit: contain;
+}
+
+/* ===== Đợt 9: Cột thao tác Admin và bảng Thống kê (nối vào cuối site.css, sau Đợt 8) ===== */
+
+/* Cột Thao tác: vừa đủ chứa các icon, không xuống dòng */
+.clinic-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Khung cuộn cho bảng nhiều dòng: cao tối đa, tiêu đề cố định khi cuộn */
+.clinic-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+    .clinic-scroll .table {
+        margin-bottom: 0;
+    }
+
+        .clinic-scroll .table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #EAF3FF;
+            color: var(--clinic-navy, #0F2A5C);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+            .clinic-scroll .table td.num,
+            .clinic-scroll .table th.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+        .clinic-scroll .table td {
+            white-space: nowrap;
+        }
+
+    /* Thanh cuộn gọn, khớp tông xanh */
+    .clinic-scroll::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .clinic-scroll::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background-color: #BFD3F2;
+    }
+
+/* Lưới thẻ thống kê: 2 cột, các thẻ không bị kéo giãn theo thẻ cao nhất */
+.clinic-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-top: 16px;
+}
+
+.clinic-stat-card {
+    min-width: 0;
+}
+
+    .clinic-stat-card svg,
+    .clinic-stat-card img {
+        max-width: 100%;
+        height: auto;
+    }
+
+@media (max-width: 1099.98px) {
+    .clinic-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Banner Liên hệ: bỏ ảnh, gom icon + chữ + nút lại gần nhau */
+.lh-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    grid-template-columns: none;
+}
+
+    .lh-banner > div {
+        flex: 0 1 auto;
+        max-width: 560px;
+    }
+
+    .lh-banner .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+/* ===== Đợt 9: Cột thao tác Admin và bảng Thống kê (nối vào cuối site.css, sau Đợt 8) ===== */
+
+/* Cột Thao tác: vừa đủ chứa các icon, không xuống dòng */
+.clinic-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Khung cuộn cho bảng nhiều dòng: cao tối đa, tiêu đề cố định khi cuộn */
+.clinic-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+    .clinic-scroll .table {
+        margin-bottom: 0;
+    }
+
+        .clinic-scroll .table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #EAF3FF;
+            color: var(--clinic-navy, #0F2A5C);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+            .clinic-scroll .table td.num,
+            .clinic-scroll .table th.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+        .clinic-scroll .table td {
+            white-space: nowrap;
+        }
+
+    /* Thanh cuộn gọn, khớp tông xanh */
+    .clinic-scroll::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .clinic-scroll::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background-color: #BFD3F2;
+    }
+
+/* Lưới thẻ thống kê: 2 cột, các thẻ cùng hàng cao bằng nhau */
+.clinic-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    margin-top: 16px;
+}
+
+.clinic-stat-card {
+    min-width: 0;
+}
+
+    .clinic-stat-card svg,
+    .clinic-stat-card img {
+        max-width: 100%;
+        height: auto;
+    }
+
+/* Bảng trong lưới thống kê: thấp hơn để các thẻ gọn, đều nhau (đổi 240px thành 200px hoặc 300px nếu muốn) */
+.clinic-stat-grid .clinic-scroll {
+    max-height: 240px;
+}
+
+@media (max-width: 1099.98px) {
+    .clinic-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Banner Liên hệ: bỏ ảnh, gom icon + chữ + nút lại gần nhau */
+.lh-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    grid-template-columns: none;
+}
+
+    .lh-banner > div {
+        flex: 0 1 auto;
+        max-width: 560px;
+    }
+
+    .lh-banner .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }

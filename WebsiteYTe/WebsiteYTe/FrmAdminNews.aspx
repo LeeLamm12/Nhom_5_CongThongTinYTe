@@ -21,11 +21,11 @@
             <Columns>
                 <asp:BoundField DataField="Title" HeaderText="Tiêu đề" HtmlEncode="true" />
                 <asp:BoundField DataField="PostedAt" HeaderText="Ngày đăng" DataFormatString="{0:dd/MM/yyyy HH:mm}" HtmlEncode="true" SortExpression="PostedAt" />
-                <asp:TemplateField HeaderText="Thao tác">
+                <asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="clinic-col-actions" HeaderStyle-CssClass="clinic-col-actions">
                     <ItemTemplate>
                         <div class="clinic-actions">
-                            <asp:LinkButton ID="btnEditNews" runat="server" Text="Sửa" CommandName="EditNews" CommandArgument='<%# Eval("NewsId") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                            <asp:LinkButton ID="btnDeleteNews" runat="server" Text="Xóa" CommandName="DeleteNews" CommandArgument='<%# Eval("NewsId") %>' CssClass="btn btn-sm btn-outline-danger" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa tin này?');" />
+                            <asp:LinkButton ID="btnEditNews" runat="server" CommandName="EditNews" CommandArgument='<%# Eval("NewsId") %>' CssClass="ic-btn ic-btn-edit" ToolTip="Sửa tin tức" CausesValidation="false"><span class="ic ic-pencil" aria-hidden="true"></span><span class="visually-hidden">Sửa tin tức</span></asp:LinkButton>
+                            <asp:LinkButton ID="btnDeleteNews" runat="server" CommandName="DeleteNews" CommandArgument='<%# Eval("NewsId") %>' CssClass="ic-btn ic-btn-delete" ToolTip="Xóa tin tức" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa tin này?');"><span class="ic ic-trash-2" aria-hidden="true"></span><span class="visually-hidden">Xóa tin tức</span></asp:LinkButton>
                         </div>
                     </ItemTemplate>
                 </asp:TemplateField>

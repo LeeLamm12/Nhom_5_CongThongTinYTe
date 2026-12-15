@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Quản lý khoa" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmAdminDepartments.aspx.cs" Inherits="WebsiteYTe.FrmAdminDepartments" %>
+<%@ Page Title="Quản lý khoa" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmAdminDepartments.aspx.cs" Inherits="WebsiteYTe.FrmAdminDepartments" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <h1>Quản lý khoa</h1>
@@ -9,10 +9,10 @@
 <Columns>
 <asp:BoundField DataField="Name" HeaderText="Tên khoa" HtmlEncode="true" />
 <asp:BoundField DataField="DoctorCount" HeaderText="Số bác sĩ" HtmlEncode="true" />
-<asp:TemplateField HeaderText="Thao tác"><ItemTemplate>
+<asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="clinic-col-actions" HeaderStyle-CssClass="clinic-col-actions"><ItemTemplate>
     <div class="clinic-actions">
-        <asp:LinkButton ID="btnEdit" runat="server" Text="Sửa" CommandName="EditDepartment" CommandArgument='<%# Eval("DepartmentId") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-        <asp:LinkButton ID="btnDelete" runat="server" Text="Xóa" CommandName="DeleteDepartment" CommandArgument='<%# Eval("DepartmentId") %>' CssClass="btn btn-sm btn-outline-danger" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa khoa này?');" />
+        <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditDepartment" CommandArgument='<%# Eval("DepartmentId") %>' CssClass="ic-btn ic-btn-edit" ToolTip="Sửa khoa" CausesValidation="false"><span class="ic ic-pencil" aria-hidden="true"></span><span class="visually-hidden">Sửa khoa</span></asp:LinkButton>
+        <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeleteDepartment" CommandArgument='<%# Eval("DepartmentId") %>' CssClass="ic-btn ic-btn-delete" ToolTip="Xóa khoa" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa khoa này?');"><span class="ic ic-trash-2" aria-hidden="true"></span><span class="visually-hidden">Xóa khoa</span></asp:LinkButton>
     </div>
 </ItemTemplate></asp:TemplateField>
 </Columns>

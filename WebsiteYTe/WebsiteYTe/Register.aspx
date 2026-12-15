@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Đăng ký - Phòng khám Y tế</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/Content/site.css?v=6" rel="stylesheet" runat="server" />
+    <link href="~/Content/site.css?v=13" rel="stylesheet" runat="server" />
 </head>
 <body class="clinic-login-page">
 <%-- Trang độc lập, không dùng MPMain.Master. Dùng lại class clinic-login-* của Login.aspx. ID control giữ nguyên cho Register.aspx.cs. --%>
@@ -47,6 +47,8 @@
                     <p>Điền thông tin bên dưới để tạo tài khoản.</p>
                 </div>
             </div>
+
+            <asp:Label ID="lblMsg" runat="server" CssClass="clinic-alert-error" role="alert" />
 
             <div class="clinic-login-field">
                 <asp:Label runat="server" AssociatedControlID="txtHoTen" Text="Họ tên" CssClass="form-label" />
@@ -96,7 +98,6 @@
             </div>
 
             <asp:Button ID="btnRegister" runat="server" Text="Đăng ký" CssClass="btn btn-primary" OnClick="btnRegister_Click" />
-            <div class="clinic-login-msg"><asp:Label ID="lblMsg" runat="server" CssClass="text-danger" /></div>
 
             <div class="clinic-login-or"><span>Hoặc</span></div>
             <p class="clinic-login-alt">Đã có tài khoản? <a href="Login.aspx">Đăng nhập</a></p>
@@ -122,5 +123,23 @@
         btn.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
     }
 </script>
+    <script>
+    // Chỉ cho bấm Đăng ký khi đã nhập đủ các ô.
+    (function () {
+        var card = document.querySelector('.clinic-login-card');
+        if (!card) return;
+        var fields = card.querySelectorAll('input.form-control');
+        var btn = card.querySelector('.btn-primary');
+        if (!btn || !fields.length) return;
+        function sync() {
+            var ok = true;
+            for (var i = 0; i < fields.length; i++) { if (fields[i].value.trim() === '') { ok = false; break; } }
+            btn.disabled = !ok;
+        }
+        for (var i = 0; i < fields.length; i++) fields[i].addEventListener('input', sync);
+        sync();
+        setInterval(sync, 400);
+    })();
+    </script>
 </body>
 </html>

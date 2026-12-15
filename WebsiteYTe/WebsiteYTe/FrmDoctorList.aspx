@@ -1,4 +1,4 @@
-<%@ Page Title="Danh sách bác sĩ" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmDoctorList.aspx.cs" Inherits="WebsiteYTe.FrmDoctorList" %>
+﻿<%@ Page Title="Danh sách bác sĩ" Language="C#" MasterPageFile="~/MPMain.Master" AutoEventWireup="true" CodeBehind="FrmDoctorList.aspx.cs" Inherits="WebsiteYTe.FrmDoctorList" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <h1>Danh sách bác sĩ</h1>
@@ -27,7 +27,7 @@
             <td><div class="clinic-person"><asp:Image runat="server" ImageUrl='<%# Eval("AvatarPath") %>' AlternateText="Ảnh bác sĩ" CssClass="clinic-avatar" /><span><%#: Eval("FullName") %></span></div></td>
             <td><%#: Eval("Specialty") %></td>
             <td><%#: Eval("DepartmentName") %></td>
-            <td class="text-end"><a class="btn btn-primary btn-sm" href='<%# "FrmBookAppointment.aspx?doctorId=" + Eval("DoctorId") %>'>Đặt lịch</a></td>
+            <td class="text-end"><a class="ic-btn ic-btn-primary" href='<%# "FrmBookAppointment.aspx?doctorId=" + Eval("DoctorId") %>' title="Đặt lịch khám với bác sĩ này"><span class="ic ic-calendar-plus" aria-hidden="true"></span><span class="visually-hidden">Đặt lịch khám</span></a></td>
         </tr>
     </ItemTemplate>
     <EmptyDataTemplate><p class="clinic-empty">Chưa có bác sĩ phù hợp.</p></EmptyDataTemplate>

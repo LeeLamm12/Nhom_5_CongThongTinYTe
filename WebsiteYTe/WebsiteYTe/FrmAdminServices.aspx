@@ -29,12 +29,12 @@
                         <span class='clinic-state-pill <%# Convert.ToBoolean(Eval("IsActive")) ? "is-active" : "is-locked" %>'><%#: Convert.ToBoolean(Eval("IsActive")) ? "Đang hiện" : "Đang ẩn" %></span>
                     </ItemTemplate>
                 </asp:TemplateField>
-                <asp:TemplateField HeaderText="Thao tác">
+                <asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="clinic-col-actions" HeaderStyle-CssClass="clinic-col-actions">
                     <ItemTemplate>
                         <div class="clinic-actions">
-                            <asp:LinkButton ID="btnEditService" runat="server" Text="Sửa" CommandName="EditService" CommandArgument='<%# Eval("ServiceId") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                            <asp:LinkButton ID="btnToggleService" runat="server" Text='<%# Convert.ToBoolean(Eval("IsActive")) ? "Ẩn" : "Hiện" %>' CommandName="ToggleService" CommandArgument='<%# Eval("ServiceId") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                            <asp:LinkButton ID="btnDeleteService" runat="server" Text="Xóa" CommandName="DeleteService" CommandArgument='<%# Eval("ServiceId") %>' CssClass="btn btn-sm btn-outline-danger" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa dịch vụ này?');" />
+                            <asp:LinkButton ID="btnEditService" runat="server" CommandName="EditService" CommandArgument='<%# Eval("ServiceId") %>' CssClass="ic-btn ic-btn-edit" ToolTip="Sửa dịch vụ" CausesValidation="false"><span class="ic ic-pencil" aria-hidden="true"></span><span class="visually-hidden">Sửa dịch vụ</span></asp:LinkButton>
+                            <asp:LinkButton ID="btnToggleService" runat="server" CommandName="ToggleService" CommandArgument='<%# Eval("ServiceId") %>' CssClass='<%# Convert.ToBoolean(Eval("IsActive")) ? "ic-btn ic-btn-hide" : "ic-btn ic-btn-show" %>' ToolTip='<%# Convert.ToBoolean(Eval("IsActive")) ? "Ẩn dịch vụ" : "Hiện dịch vụ" %>' CausesValidation="false"><span class='ic <%# Convert.ToBoolean(Eval("IsActive")) ? "ic-eye-off" : "ic-eye" %>' aria-hidden="true"></span><span class="visually-hidden"><%# Convert.ToBoolean(Eval("IsActive")) ? "Ẩn dịch vụ" : "Hiện dịch vụ" %></span></asp:LinkButton>
+                            <asp:LinkButton ID="btnDeleteService" runat="server" CommandName="DeleteService" CommandArgument='<%# Eval("ServiceId") %>' CssClass="ic-btn ic-btn-delete" ToolTip="Xóa dịch vụ" CausesValidation="false" OnClientClick="return confirm('Bạn có chắc muốn xóa dịch vụ này?');"><span class="ic ic-trash-2" aria-hidden="true"></span><span class="visually-hidden">Xóa dịch vụ</span></asp:LinkButton>
                         </div>
                     </ItemTemplate>
                 </asp:TemplateField>
