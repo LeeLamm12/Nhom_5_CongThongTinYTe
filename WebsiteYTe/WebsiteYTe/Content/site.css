@@ -2506,3 +2506,38 @@ h1, .clinic-page-title {
     .clinic-info-card address {
         grid-column: 1 / -1;
     }
+/* ===== Đợt 5f: Bỏ thẻ lồng thẻ (Đặt lịch, Hồ sơ, Bệnh án), sửa khoảng trống thừa (sửa theo Impeccable) ===== */
+/* Khối thông tin nằm trong thẻ: bỏ khung và nền, chỉ giữ đường kẻ chân để tách khỏi phần form */
+.card .clinic-kv {
+    padding: 0 0 20px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--clinic-border);
+    border-radius: 0;
+}
+
+/* Bệnh án: ô ghi chú và đơn thuốc thành đoạn văn thường, không khung */
+.clinic-record .clinic-textbox {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Bệnh án: mỗi kết quả hình ảnh không khung, các kết quả cách nhau bằng đường kẻ mảnh */
+.clinic-record .clinic-scan {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+    .clinic-record .clinic-scan + .clinic-scan {
+        padding-top: 16px;
+        border-top: 1px solid var(--clinic-border);
+    }
+
+/* Đặt lịch: validator kiểu tĩnh (chưa báo lỗi vẫn giữ chỗ bằng visibility:hidden) làm hở khoảng trống; bỏ chỗ đó đi. Khi báo lỗi, script đổi sang visible nên vẫn hiện. */
+.clinic-form-card .text-danger[style*="hidden"] {
+    display: none;
+}
