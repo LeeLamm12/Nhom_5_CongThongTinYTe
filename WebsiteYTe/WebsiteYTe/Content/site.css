@@ -2541,3 +2541,74 @@ h1, .clinic-page-title {
 .clinic-form-card .text-danger[style*="hidden"] {
     display: none;
 }
+/* ===== Đợt 5g: Lịch khám bác sĩ, Bệnh án bác sĩ, Không có quyền (sửa theo Impeccable) ===== */
+/* Nút xanh lá: chữ trắng trên #10B981 chỉ đạt 2.5:1; dùng xanh đậm hơn (khoảng 5.5:1) */
+.btn-success {
+    background-color: #047857;
+    border-color: #047857;
+    color: #FFFFFF;
+}
+
+    .btn-success:hover,
+    .btn-success:focus,
+    .btn-success:active {
+        background-color: #065F46;
+        border-color: #065F46;
+        color: #FFFFFF;
+    }
+
+/* Bệnh án bác sĩ (FrmRecord): bỏ khung lồng trong các mục đã là thẻ */
+.clinic-rec-body .clinic-upload-zone {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.clinic-rec-body .clinic-table-wrap {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.clinic-rec-review-block {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+    .clinic-rec-review-block + .clinic-rec-review-block {
+        padding-top: 16px;
+        border-top: 1px solid var(--clinic-border);
+    }
+
+.clinic-rec-readbox {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.clinic-rec-history-item {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+    .clinic-rec-history-item + .clinic-rec-history-item {
+        padding-top: 12px;
+        border-top: 1px solid var(--clinic-border);
+    }
+
+/* Tiêu đề trang bác sĩ đang là h2.mb-3, nhỏ hơn các trang khác; cho bằng tiêu đề h1 */
+.clinic-content > h2.mb-3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--clinic-navy);
+}
+
+/* Trang Không có quyền: tránh chữ "hợp." đứng lẻ ở dòng cuối */
+.clinic-status-card p {
+    text-wrap: balance;
+}
