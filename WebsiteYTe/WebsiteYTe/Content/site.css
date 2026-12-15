@@ -2612,3 +2612,39 @@ h1, .clinic-page-title {
 .clinic-status-card p {
     text-wrap: balance;
 }
+/* ===== Đợt 5h: Trang quản trị (Người dùng, Khoa, Dịch vụ, Tin tức, Thống kê) ===== */
+/* Pill "Đã khóa / Đang ẩn": chữ xám đậm hơn để đạt 4.5:1 (trước là #6B7280 trên #F1F5F9, chỉ 4.4:1) */
+.clinic-state-pill.is-locked {
+    color: #475569;
+}
+
+/* Thẻ lọc không có class "card" (trang quản trị, Lịch khám bác sĩ): thành thẻ trắng như thẻ lọc ở các trang khác */
+.clinic-filter:not(.card) {
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: 14px;
+    box-shadow: var(--clinic-shadow);
+}
+
+/* Form thêm/sửa ở trang quản trị đang là khối trần trên nền trang; bọc thành thẻ. Các trang dùng "card clinic-form-card" không bị ảnh hưởng. */
+.clinic-form-card:not(.card) {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: 14px;
+    box-shadow: var(--clinic-shadow);
+}
+
+/* Ghi chú đầu trang Quản lý tin: cách thẻ lọc bên dưới */
+.clinic-info-box {
+    margin-bottom: 16px;
+}
+
+/* Thống kê: bảng nằm trong thẻ thống kê thì bỏ khung, tránh thẻ lồng thẻ */
+.clinic-stat-card .clinic-table-wrap {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}

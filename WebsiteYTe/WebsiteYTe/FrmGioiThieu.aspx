@@ -12,7 +12,7 @@
     <article class="card clinic-info-card">
         <div class="clinic-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
         <h2>Đặt lịch trực tuyến</h2>
-        <p>Người bệnh có thể tra cứu bác sĩ, chọn dịch vụ và gửi yêu cầu đặt lịch trực tuyến.</p>
+        <p>NNgười bệnh tra cứu bác sĩ, chọn dịch vụ và đặt lịch trực tuyến.</p>
     </article>
 </div>
 </asp:Content>
