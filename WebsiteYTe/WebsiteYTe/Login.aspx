@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Đăng nhập - Phòng khám Y tế</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/Content/site.css?v=5" rel="stylesheet" runat="server" />
+    <link href="~/Content/site.css?v=6" rel="stylesheet" runat="server" />
 </head>
 <body class="clinic-login-page">
 <%-- Trang độc lập, không dùng MPMain.Master. ID control giữ nguyên cho Login.aspx.cs. --%>

@@ -2473,3 +2473,15 @@ h1, .clinic-page-title {
 .clinic-feature p {
     grid-column: 1 / -1;
 }
+
+
+/* ===== Đợt 5d: Sửa thẻ bộ lọc bị cao và lệch (Lịch hẹn và các trang dùng card + clinic-filter) ===== */
+/* Bootstrap .card có flex-direction: column nên ô lọc xếp dọc và giãn cao; ép về hàng ngang. */
+.clinic-filter {
+    flex-direction: row;
+}
+
+/* Dòng bảng khi rê chuột: xanh nhạt thay vì xám */
+.clinic-table-wrap .table-hover {
+    --bs-table-hover-bg: var(--clinic-primary-tint);
+}
